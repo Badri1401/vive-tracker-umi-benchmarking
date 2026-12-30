@@ -6,6 +6,7 @@
 | `guide_anim.js` | the moving pictures: a small 3D engine without any library, and ten scenes |
 | `model.json` | the V11 gripper, brackets and tracker as small meshes, with the true marker places. Made by `build_model.py` from `design/` |
 | `stop_codes.json` | every STOP word: what it means, what to do |
+| `red_lines.json` | every red line: a piece of its text in the code, how it looks, what it means, what to do |
 | `img/` | pictures of the guide and the GIFs of the main `README.md` |
 | `build_guide.py` | puts all of this into one file, `GUIDE.html` |
 | `check_anim.py` | draws every step of every scene in Chrome and checks it |
@@ -13,7 +14,7 @@
 After a change:
 
 ```bash
-python docs/build_guide.py --check      # build; every command and STOP word must agree with the code
+python docs/build_guide.py --check      # build; every command, STOP word and red line must agree with the code
 python docs/check_anim.py               # all scenes draw; the markers are read back from the pictures
 python docs/check_anim.py --gifs        # only if a scene of the README changed
 python docs/build_model.py              # only if a part in design/ changed; needs trimesh and fast-simplification

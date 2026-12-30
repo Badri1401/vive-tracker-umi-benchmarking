@@ -7,6 +7,7 @@ import fake
 from test_calib_offsets import make, sync_json
 from test_compare import calib_and_task, run
 from test_compare_stops import stop_of
+from vb import limits
 
 
 def test_no_middle_burst_and_reused(tmp_path, capsys):
@@ -39,7 +40,8 @@ def test_red_lines(tmp_path):
     assert code == 0 and "camera stand or a station moved at" in page
 
 
-def test_distance_unconfirmed_carries_the_value(tmp_path):
+def test_distance_unconfirmed_carries_the_value(tmp_path, monkeypatch):
+    monkeypatch.setattr(limits, "DISTANCE_CONFIRMED", False)
     stand, take = calib_and_task(tmp_path)
     path = take["take"] / "cube.json"
     data = json.loads(path.read_text())

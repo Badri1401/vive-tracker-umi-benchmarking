@@ -6,6 +6,7 @@ import json
 import pytest
 
 import faultlib as F
+from vb import limits
 
 
 @pytest.fixture(scope="module")
@@ -106,13 +107,15 @@ def test_red_line(good, tmp_path, row, fault, words):
 
 
 def test_distance_unconfirmed(good, tmp_path):
-    """cube.json as read_cube.py writes it with DISTANCE_CONFIRMED still False."""
+    """cube.json as read_cube.py writes it with DISTANCE_CONFIRMED still False. compare.py runs as its own
+    program, so after the switch in vb/limits.py the line has its other name; the value must still be there."""
+    words = "distance check, both eyes" if limits.DISTANCE_CONFIRMED else "distance_unconfirmed"
     folder = F.copy_take(good["bench"], "p_unconfirmed")
     info = json.loads((folder / "cube.json").read_text())
     info["distance"] = {"status": "distance_unconfirmed", "value": 0.014, "red": True, "line": "x"}
     (folder / "cube.json").write_text(json.dumps(info))
     lines = red_lines(good, tmp_path, folder)
-    found = [x for x in lines.splitlines() if "distance_unconfirmed" in x]
+    found = [x for x in lines.splitlines() if words in x]
     F.note("DISTANCE_CONFIRMED False, lens off: in compare", "compare.py", "red line with the value",
            (found or ["WRONG: none"])[0][:110])
     assert found and "1.4" in found[0], lines

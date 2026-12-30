@@ -168,7 +168,7 @@ Replace the 30 and 20 by the number of poses you really made. If SteamVR lists n
 
 `read_cube.py` needs time: about 2.5 to 4 minutes for one minute of video on our laptop (measured on a recording of 49 s: 119 s with 3 processes, 180 s with 1). It takes up to 3 processes and about 1 GB of memory by itself; `--workers 1` uses less memory.
 
-`python <script> --help` shows all options. `rig.json` is the only file you edit by hand: serial numbers and measured marker sizes. `python -m vb.rig rig.json` shows what is still missing in it.
+`python <script> --help` shows all options. You edit two files by hand: `rig.json` (serial numbers and measured marker sizes) and, once, the line `DISTANCE_CONFIRMED` in `vb/limits.py` (guide, end of step 11). `python -m vb.rig rig.json` shows what is still missing in it.
 
 ## Files that come out
 
@@ -233,6 +233,7 @@ More: [`MARKERS.md`](MARKERS.md).
 - The poll rate of the logger on the real PC.
 - Reading a real V11 cube: there is no two-eye recording of it yet.
 - The fit of the printed bracket on gripper and tracker.
+- The distance check (both eyes against marker size) on a real camera, and how soft its pictures are. Until it is switched on, every result carries the red line `distance_unconfirmed`. The chapter "Red lines" of the guide explains every red line.
 - All limits marked "proposal".
 - Two trackers with exchanged serial numbers can pass the clock match in a short take in which both grippers move (seen in the simulation at 40 s; the longer takes stopped with `serials_swapped`). Step 5 of the guide avoids it: plug in one tracker at a time and write its number on it.
 
@@ -243,7 +244,7 @@ python -m pytest tests -q -n 4 -m "not video"     # logic, made-up recordings
 python -m pytest tests -q -n 2 -m video           # draws and reads videos, slower
 ```
 
-`tests/fake.py` makes the recordings. It imports nothing from `vb/`, so a mistake in the library cannot hide in the test data. Every STOP message has a planted fault that must trigger it (`SPEC.md`, section 6). `tests/run_full_video.py` runs one whole chain with drawn videos; it takes longest. Tests on our own real recordings are skipped on other computers.
+`tests/fake.py` makes the recordings. It imports nothing from `vb/`, so a mistake in the library cannot hide in the test data. Every STOP message has a planted fault that must trigger it (`SPEC.md`, section 6). `tests/run_full_video.py` runs one whole chain with drawn videos: pictures, cube, clocks, offsets, report, URDF. On our laptop it took 16 minutes (30 December 2026) and passed. Against the known truth the trackers were off by 0.21 and 0.29 mm, the camera by 0.30 mm, and the gripper position from the cube typically by 0.26 mm, 9 of 10 below 0.67 mm (653 pictures). Vive noise, picture noise and motion blur are simulated in it, but a real camera and a real Vive can behave worse, so do not expect these numbers on the rig. Tests on our own real recordings are skipped on other computers.
 
 If pytest fails with `No module named 'yaml'` or names `launch_testing`, a ROS installation is on your `PYTHONPATH`: run it as `PYTHONPATH= python -m pytest …`.
 
