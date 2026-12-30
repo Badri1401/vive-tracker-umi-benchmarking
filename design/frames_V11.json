@@ -1,0 +1,222 @@
+{
+ "units": "mm, quaternion x y z w",
+ "design": "V11",
+ "jaw_open_deg": 0,
+ "marker_ids": {
+  "dictionary": "DICT_4X4_50",
+  "black_mm": 38.0,
+  "black_mm_cube_under": 38.0,
+  "right_gripper": {
+   "cube_left": 20,
+   "cube_back": 21,
+   "cube_top": 22,
+   "cube_right": 26,
+   "cube_under": 29
+  },
+  "left_gripper": {
+   "cube_right": 23,
+   "cube_back": 24,
+   "cube_top": 25,
+   "cube_left": 27,
+   "cube_under": 30
+  },
+  "note": "Five faces carry a marker. 20-25 keep their old faces; 26 and 27 are on the outer sides, 29 and 30 are new, on the face towards the forearm, all 38 mm. 28 is left out: it was misread 3 times in 445 scan records; 26, 27, 29, 30 never."
+ },
+ "frames_in_base": {
+  "base": {
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "camera": {
+   "position": [
+    0.0,
+    8.0,
+    50.0
+   ],
+   "quaternion": [
+    -0.93358,
+    -0.0,
+    -0.0,
+    0.358368
+   ]
+  },
+  "camera_mount": {
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "cube": {
+   "position": [
+    0.0,
+    -53.9983,
+    -3.6848
+   ],
+   "quaternion": [
+    -0.173638,
+    0.0,
+    0.0,
+    0.98481
+   ]
+  },
+  "cube_back": {
+   "position": [
+    0.0,
+    -75.6114,
+    4.1812
+   ],
+   "quaternion": [
+    0.573585,
+    -0.0,
+    -0.0,
+    0.819146
+   ]
+  },
+  "cube_top": {
+   "position": [
+    0.0,
+    -46.2691,
+    17.5524
+   ],
+   "quaternion": [
+    -0.173638,
+    0.0,
+    0.0,
+    0.98481
+   ]
+  },
+  "cube_right": {
+   "position": [
+    22.6,
+    -53.9983,
+    -3.6848
+   ],
+   "quaternion": [
+    0.405586,
+    0.579224,
+    0.405586,
+    0.579224
+   ]
+  },
+  "cube_left": {
+   "position": [
+    -22.6,
+    -53.9983,
+    -3.6848
+   ],
+   "quaternion": [
+    0.405586,
+    -0.579224,
+    -0.405586,
+    0.579224
+   ]
+  },
+  "cube_under": {
+   "position": [
+    0.0,
+    -61.7275,
+    -24.922
+   ],
+   "quaternion": [
+    0.98481,
+    -0.0,
+    -0.0,
+    0.173638
+   ]
+  },
+  "right_finger": {
+   "position": [
+    12.5,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "right_finger_marker": {
+   "position": [
+    35.5,
+    53.0,
+    -8.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "right_touch": {
+   "position": [
+    9.72,
+    67.5,
+    -18.0
+   ],
+   "quaternion": [
+    0.531754,
+    -0.466088,
+    -0.466088,
+    0.531754
+   ]
+  },
+  "left_finger": {
+   "position": [
+    -12.5,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "left_finger_marker": {
+   "position": [
+    -35.5,
+    53.0,
+    -8.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "left_touch": {
+   "position": [
+    -9.72,
+    67.5,
+    -18.0
+   ],
+   "quaternion": [
+    0.531754,
+    0.466088,
+    0.466088,
+    0.531754
+   ]
+  }
+ }
+}

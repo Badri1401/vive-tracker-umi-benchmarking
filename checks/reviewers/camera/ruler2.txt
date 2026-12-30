@@ -1,0 +1,20 @@
+across  no fault                   eyes 1: slope +0.01 % (5-95: -0.09 to +0.08) fails 0% | rms 0.16 px
+across  no fault                   eyes 2: slope -0.00 % (5-95: -0.05 to +0.04) fails 0% | rms 0.18 px
+across  marker 1 % larger          eyes 1: slope -0.61 % (5-95: -0.73 to -0.54) fails 96% | rms 0.21 px
+across  marker 1 % larger          eyes 2: slope -0.29 % (5-95: -0.34 to -0.25) fails 0% | rms 0.27 px
+across  marker 2 % larger          eyes 1: slope -1.25 % (5-95: -1.33 to -1.18) fails 100% | rms 0.33 px
+across  marker 2 % larger          eyes 2: slope -0.60 % (5-95: -0.65 to -0.56) fails 100% | rms 0.45 px
+across  focal 1 % off, both eyes   eyes 1: slope +0.06 % (5-95: -0.06 to +0.18) fails 0% | rms 0.16 px
+across  focal 1 % off, both eyes   eyes 2: slope -0.05 % (5-95: -0.09 to +0.00) fails 0% | rms 0.19 px
+away    no fault                   eyes 1: slope +0.02 % (5-95: -0.46 to +0.48) fails 10% | rms 0.15 px
+away    no fault                   eyes 2: slope -0.03 % (5-95: -0.20 to +0.19) fails 0% | rms 0.18 px
+away    marker 1 % larger          eyes 1: slope -0.68 % (5-95: -1.02 to -0.23) fails 76% | rms 0.21 px
+away    marker 1 % larger          eyes 2: slope -0.31 % (5-95: -0.57 to -0.06) fails 10% | rms 0.26 px
+away    marker 2 % larger          eyes 1: slope -1.36 % (5-95: -1.88 to -0.82) fails 100% | rms 0.32 px
+away    marker 2 % larger          eyes 2: slope -0.61 % (5-95: -0.82 to -0.42) fails 80% | rms 0.43 px
+away    focal 1 % off, both eyes   eyes 1: slope -1.01 % (5-95: -1.31 to -0.56) fails 98% | rms 0.15 px
+away    focal 1 % off, both eyes   eyes 2: slope -1.26 % (5-95: -1.47 to -1.10) fails 100% | rms 0.19 px
+hidden marker 1 % larger          eyes 1: cube wrong by 3.0 mm
+hidden marker 1 % larger          eyes 2: cube wrong by 1.5 mm
+hidden focal 1 % off, both eyes   eyes 1: cube wrong by 4.2 mm
+hidden focal 1 % off, both eyes   eyes 2: cube wrong by 5.0 mm

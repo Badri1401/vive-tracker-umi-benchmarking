@@ -1,0 +1,1 @@
+distance check with an own, imperfect calibration, right marker: median +0.01 %, from -0.24 to +0.14 %, beyond 0.5 %: 0% | with a caliper error of 0.05 mm (0.13 % x 0.65 = 0.09 %) on top | baseline off by at most 0.36 mm | second calibration refused 1/25

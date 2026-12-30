@@ -1,0 +1,206 @@
+{
+ "axes": [
+  "The pushes went in the wrong direction or order.",
+  "Order: fingertips, back, right, back, up. If the order was right, a frame is wrong: tell the developers."
+ ],
+ "board_missing": [
+  "The board on the table was not seen.",
+  "Keep it in the picture at the start and the end of the take."
+ ],
+ "burst": [
+  "The twists at the start or the end were not found.",
+  "Five quick twists, about two per second, cube in view, 20 s after the camera start."
+ ],
+ "cad": [
+  "The tracker does not sit where the drawing says.",
+  "Check that the pin is in its hole and the bracket is on the outer side. A quarter turn is named in the message."
+ ],
+ "calibration_misfit": [
+  "The two eyes do not fit the calibration file.",
+  "Calibrate the camera again (step 8)."
+ ],
+ "calibration_not_own": [
+  "The factory camera file was used, or a calibration that did not pass.",
+  "Do step 8 and process the takes again."
+ ],
+ "camera_moved": [
+  "The board on the table is no longer where it was, seen from the camera.",
+  "The camera stand or the board was moved. Repeat step 12."
+ ],
+ "clock": [
+  "The clock of the PC is too coarse.",
+  "Use the Linux PC with the normal system clock."
+ ],
+ "count": [
+  "The video has fewer or more pictures than the timing file.",
+  "The copy is damaged. Copy and decrypt the session again."
+ ],
+ "coverage": [
+  "The board was not in all four corners, or there were too few different places.",
+  "Record the board again: at least 60 stops, all four corners."
+ ],
+ "crc": [
+  "The calibration file is damaged.",
+  "Copy it again from the recorder."
+ ],
+ "demo_step": [
+  "One step of demo.py has failed.",
+  "Read the message above it. If you changed the code, run the tests (step 1); otherwise install again."
+ ],
+ "distance_mismatch": [
+  "The distance from the two eyes and the distance from the marker size disagree.",
+  "Measure the markers again. If they are right, calibrate the camera again (step 8)."
+ ],
+ "drift": [
+  "The two clocks run apart too fast.",
+  "Record again. If it happens twice, tell the developers."
+ ],
+ "duplicate_id": [
+  "The same marker number was seen twice.",
+  "Remove the second marker. Compare both cubes with the table in step 2."
+ ],
+ "encrypted": [
+  "The session folder holds only .srx files.",
+  "Decrypt it with the StereoRX kit (step 8) and use the folder that ends in -decrypted."
+ ],
+ "exists": [
+  "The result is already there.",
+  "Use another name, or --force to overwrite it."
+ ],
+ "eyes_swapped": [
+  "Left and right picture are exchanged.",
+  "Check the calibration file and the recorder settings."
+ ],
+ "fake_file": [
+  "The made-up device file cannot be read.",
+  "Only for tests: give a valid JSON file."
+ ],
+ "home_missing": [
+  "The gripper was not still in home before the first or after the last twists.",
+  "Hold it in home for 5 s, before and after."
+ ],
+ "home_moved": [
+  "Home at the end is not where it was at the start.",
+  "Something slipped. Fix it and record the take again."
+ ],
+ "lens_unstable": [
+  "Two calibrations of the same lens disagree.",
+  "Repeat both board recordings once. If it stops again, check that nothing on the camera is loose."
+ ],
+ "log_short": [
+  "The Vive recording does not cover the whole camera recording.",
+  "Start the logger before the camera and stop it after."
+ ],
+ "mixed_inputs": [
+  "The takes were not all read with the same camera file, cube file or rig.json values.",
+  "Run process_take.py --force again for all takes."
+ ],
+ "no_agreement": [
+  "Two ways of calculating the result disagree strongly.",
+  "Usually wrong files are paired. Check the take names."
+ ],
+ "no_match": [
+  "The movements of cube and Vive do not fit together.",
+  "Check that both files belong to the same take, and that the twists were made with the cube in view."
+ ],
+ "no_station": [
+  "No tracker has a valid pose and SteamVR lists no base station.",
+  "Check that the stations have power and a steady light, and that a tracker has a free view of them."
+ ],
+ "no_steamvr": [
+  "SteamVR is not running or not installed.",
+  "Start it with the VR button in Steam, wait until its window is open, then run the command again (step 5)."
+ ],
+ "no_tracker": [
+  "SteamVR reports no tracker.",
+  "Plug in or switch on a tracker. The cable must carry data. If needed restart SteamVR."
+ ],
+ "openvr_missing": [
+  "The Python package openvr cannot be loaded.",
+  "Run: pip install openvr==2.12.1401. It needs a 64-bit x86 PC."
+ ],
+ "out_dir": [
+  "The output folder cannot be made.",
+  "Choose another --out, or check that you may write there."
+ ],
+ "placement_count": [
+  "Not exactly ten placements in home were found.",
+  "Put the gripper home exactly ten times, 4 s each."
+ ],
+ "polls": [
+  "The PC reads the trackers too slowly.",
+  "Close other programs and start again."
+ ],
+ "pose_count": [
+  "More still poses were found than you typed.",
+  "Look at the times in the message. Correct the number, or leave out a wrong stop with --skip."
+ ],
+ "refit_count": [
+  "Not exactly five changes of the tracker were found.",
+  "Repeat: 5 s still, then five times off, on, 5 s still."
+ ],
+ "reused": [
+  "The same recording is used twice, for fitting and for testing.",
+  "Use a new recording for the test."
+ ],
+ "rig_field": [
+  "A value in rig.json is missing.",
+  "Fill in the field named in the message (step 6)."
+ ],
+ "role_missing": [
+  "A tracker is not in the recording.",
+  "Switch it on, check its serial number in rig.json, record again."
+ ],
+ "ruler_count": [
+  "The 12 ruler stops were not found.",
+  "Stop 2 s at 0, 100, 200 and 300 mm, three times, without extra stops at these places."
+ ],
+ "ruler_direction": [
+  "The ruler does not point in the direction you gave.",
+  "For away it must point at the left lens. For across it lies across the picture."
+ ],
+ "scale": [
+  "The board size you typed does not fit the board.",
+  "Measure the square and the length over 6 squares again."
+ ],
+ "serial": [
+  "Recording and calibration belong to different cameras.",
+  "Use the head_camera file with the serial number of this camera."
+ ],
+ "serials_swapped": [
+  "Right and left tracker are exchanged.",
+  "Exchange the two serial numbers in rig.json."
+ ],
+ "size": [
+  "The picture size is not the one the camera was calibrated for.",
+  "Record with the same picture size, or calibrate again at the new size."
+ ],
+ "sticker": [
+  "A marker sits on the wrong side or has the wrong size.",
+  "Compare the cube with the table in step 2."
+ ],
+ "sync": [
+  "The clock match of this take has not passed.",
+  "Look at the message of process_take.py for this take. Do not use the take."
+ ],
+ "tracker_delay": [
+  "Two trackers on one bar do not move at the same time.",
+  "Use cables instead of dongles and repeat the bar test."
+ ],
+ "turning": [
+  "The gripper was not turned enough in all directions.",
+  "Repeat the calib take and turn it about 30 degrees each way, also in the direction named in the message."
+ ],
+ "uncertain": [
+  "The result is not certain enough.",
+  "Record 30 poses, more spread and better held."
+ ],
+ "version": [
+  "The calibration file has an unknown format.",
+  "Do not guess: send the first 64 bytes of the file to the developers."
+ ],
+ "world_moved": [
+  "A base station moved, or SteamVR was started again.",
+  "Fix the station and repeat step 12."
+ ]
+}

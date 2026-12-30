@@ -1,0 +1,28 @@
+normal         blur 0.6 z 300: size as found -0.29 %, method says -0.81 %, left after correction +0.52 %
+normal         blur 0.6 z 450: size as found -0.52 %, method says -1.03 %, left after correction +0.51 %
+normal         blur 0.6 z 650: size as found -0.90 %, method says -1.41 %, left after correction +0.51 %
+normal         blur 1.0 z 300: size as found -0.45 %, method says -0.96 %, left after correction +0.50 %
+normal         blur 1.0 z 450: size as found -0.83 %, method says -1.30 %, left after correction +0.47 %
+normal         blur 1.0 z 650: size as found -1.50 %, method says -1.82 %, left after correction +0.32 %
+normal         blur 1.5 z 300: size as found -0.75 %, method says -1.22 %, left after correction +0.48 %
+normal         blur 1.5 z 450: size as found -1.38 %, method says -1.70 %, left after correction +0.32 %
+normal         blur 1.5 z 650: size as found -2.36 %, method says -2.23 %, left after correction -0.12 %
+white clipped  blur 0.6 z 300: size as found -1.03 %, method says -1.53 %, left after correction +0.50 %
+white clipped  blur 0.6 z 450: size as found -1.56 %, method says -2.07 %, left after correction +0.51 %
+white clipped  blur 0.6 z 650: size as found -2.40 %, method says -2.93 %, left after correction +0.54 %
+white clipped  blur 1.0 z 300: size as found -1.52 %, method says -2.03 %, left after correction +0.51 %
+white clipped  blur 1.0 z 450: size as found -2.37 %, method says -2.86 %, left after correction +0.49 %
+white clipped  blur 1.0 z 650: size as found -3.62 %, method says -4.05 %, left after correction +0.44 %
+white clipped  blur 1.5 z 300: size as found -2.15 %, method says -2.65 %, left after correction +0.49 %
+white clipped  blur 1.5 z 450: size as found -3.38 %, method says -3.82 %, left after correction +0.44 %
+white clipped  blur 1.5 z 650: size as found -5.03 %, method says -5.15 %, left after correction +0.12 %
+gamma 2.2      blur 0.6 z 300: size as found -0.95 %, method says -1.46 %, left after correction +0.51 %
+gamma 2.2      blur 0.6 z 450: size as found -1.45 %, method says -1.96 %, left after correction +0.51 %
+gamma 2.2      blur 0.6 z 650: size as found -2.17 %, method says -2.67 %, left after correction +0.51 %
+gamma 2.2      blur 1.0 z 300: size as found -1.45 %, method says -1.96 %, left after correction +0.50 %
+gamma 2.2      blur 1.0 z 450: size as found -2.22 %, method says -2.70 %, left after correction +0.47 %
+gamma 2.2      blur 1.0 z 650: size as found -3.34 %, method says -3.69 %, left after correction +0.35 %
+gamma 2.2      blur 1.5 z 300: size as found -2.12 %, method says -2.58 %, left after correction +0.46 %
+gamma 2.2      blur 1.5 z 450: size as found -3.28 %, method says -3.58 %, left after correction +0.29 %
+gamma 2.2      blur 1.5 z 650: size as found -4.78 %, method says -4.57 %, left after correction -0.21 %
+as found: -5.03 to -0.29 % | after correction -0.21 to 0.54, median 0.49

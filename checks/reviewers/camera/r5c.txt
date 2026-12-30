@@ -1,0 +1,19 @@
+A) tilt beyond 40 deg, est4 share corrected (all ten IDs, normal/clipped/gamma, blur 1.0)
+  45 deg 300 mm: found 60 of 60, corrected 100%, left median +0.01, worst +0.14
+  45 deg 450 mm: found 60 of 60, corrected 100%, left median -0.03, worst -0.17
+  45 deg 650 mm: found 60 of 60, corrected 100%, left median -0.35, worst -0.93
+  50 deg 300 mm: found 60 of 60, corrected 100%, left median +0.01, worst +0.13
+  50 deg 450 mm: found 60 of 60, corrected 100%, left median -0.06, worst -0.24
+  50 deg 650 mm: found 60 of 60, corrected 100%, left median -0.53, worst -1.26
+  55 deg 300 mm: found 60 of 60, corrected 100%, left median +0.01, worst -0.20
+  55 deg 450 mm: found 60 of 60, corrected 100%, left median -0.09, worst -0.54
+  55 deg 650 mm: found 58 of 60, corrected 100%, left median -0.87, worst -1.97
+  60 deg 300 mm: found 60 of 60, corrected 100%, left median -0.01, worst +0.27
+  60 deg 450 mm: found 60 of 60, corrected 100%, left median -0.18, worst -0.65
+  60 deg 650 mm: found 57 of 60, corrected 100%, left median -1.31, worst -2.54
+  65 deg 300 mm: found 60 of 60, corrected 100%, left median -0.04, worst +0.32
+  65 deg 450 mm: found 59 of 60, corrected 100%, left median -0.52, worst -1.20
+  65 deg 650 mm: found 54 of 60, corrected 100%, left median -1.97, worst -6.21
+B) real head pictures
+  found 26, est4 corrects 26; not corrected (ID, shortest, longest side px): []
+{'est4': 'median -2.82 %, 10-90 % -4.73 to -1.11 (n 26)', 'one black level': 'median -2.83 %, 10-90 % -4.55 to -1.09 (n 26)'}

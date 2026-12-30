@@ -1,0 +1,8 @@
+Board test (PLAN step 2) with a lens file that is wrong. 40 test views, 0.2 px noise. Limits: RMS 0.5 px, mean error per cell 0.3 px, length 0.5 %
+  no fault                     RMS per corner 0.28 px | worst cell mean 0.02 px | length +0.04 % -> passes
+  focal 1 % both eyes          RMS per corner 0.31 px | worst cell mean 0.02 px | length -0.23 % -> passes
+  centre 10 px both eyes       RMS per corner 0.41 px | worst cell mean 0.08 px | length +0.07 % -> passes
+  centre 10 px left eye only   RMS per corner 6.87 px | worst cell mean 1.55 px | length -15.42 % -> FAILS
+  centre 3 px both eyes        RMS per corner 0.29 px | worst cell mean 0.04 px | length +0.03 % -> passes
+  ruler across, picture centre off by 10 px: slope -0.03 %, fails 0%
+  ruler away, picture centre off by 10 px: slope +0.03 %, fails 0%

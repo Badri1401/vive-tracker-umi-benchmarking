@@ -1,0 +1,17 @@
+COARSE: offset unknown. Rule: take fully inside the Vive log, match at least 0.80, every other peak more than 0.1 s away at least 0.05 lower. 100 takes each
+  task, normal speed                           accepted 100 | accepted with a wrong offset 0 | match median 0.95
+  task, slow                                   accepted 100 | accepted with a wrong offset 0 | match median 0.97
+  30 still poses with moves between            accepted 100 | accepted with a wrong offset 0 | match median 0.97
+  nothing but three equal bursts               accepted 100 | accepted with a wrong offset 0 | match median 0.97
+  slow task, start burst not seen              accepted 100 | accepted with a wrong offset 0 | match median 0.95
+  FAULT Vive log starts 15 s late, 30 poses    accepted   0 | accepted with a wrong offset 0 | match median -0.01
+  FAULT Vive log starts 15 s late, slow task   accepted   0 | accepted with a wrong offset 0 | match median -0.02
+  FAULT Vive log of another take, 30 poses     accepted   0 | accepted with a wrong offset 0 | match median 0.45
+  FAULT Vive log of another take, slow task    accepted   0 | accepted with a wrong offset 0 | match median 0.47
+  FAULT edges of every burst not seen, still   accepted   0 | accepted with a wrong offset 0 | match median 0.96
+FINE: error of the clock match in ms at the start, middle and end burst (median of 30 takes), and what the middle-burst test shows. Limit of the test: 2 ms
+  no fault                                     start  +0.0 middle  +0.1 end  +0.2 | test shows median 0.64, worst 1.36 | passes 100% | lowest match 0.995
+  Vive always 15 ms late                       start +14.8 middle +14.8 end +15.0 | test shows median 0.44, worst 1.53 | passes 100% | lowest match 0.996
+  Vive delay grows from 0 to 15 ms             start  +2.0 middle  +7.7 end +14.0 | test shows median 0.59, worst 1.88 | passes 100% | lowest match 0.995
+  Vive delay jumps by 6 ms before the middle   start  +0.2 middle  +6.3 end  +6.0 | test shows median 3.56, worst 5.27 | passes 3% | lowest match 0.995
+  Vive delay jumps by 10 ms before the middle  start  +0.0 middle +10.0 end +10.0 | test shows median 5.37, worst 7.14 | passes 0% | lowest match 0.994

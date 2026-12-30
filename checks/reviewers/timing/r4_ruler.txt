@@ -1,0 +1,3 @@
+gripper picked up before the camera starts | Vive list 15 cube list 14 | Vive run at [3] | cube slope at the same places not enough stretches | cube run searched by itself, 10 %: ['+0.00 %']
+gripper lies still through the whole wait | Vive list 13 cube list 13 | Vive run at [1] | cube slope at the same places -0.0 % | cube run searched by itself, 10 %: ['-0.00 %']
+station valid in 99 % of rows: one bad row in a take of 60, 90, 120 s -> ['98.3%', '98.9%', '99.2%']

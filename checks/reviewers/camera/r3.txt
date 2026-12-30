@@ -1,0 +1,13 @@
+codes 43 without a planted fault: ['frozen']
+ruler across: lens 0.05 deg sideways, slope +0.37 %, fails 0%
+ruler away: lens 0.05 deg sideways, slope +0.78 %, fails 97%
+ruler across: lens 0.1 deg sideways, slope +0.75 %, fails 100%
+ruler away: lens 0.1 deg sideways, slope +1.49 %, fails 100%
+distance check, no fault                                             median +0.00 %, range -0.07 to +0.07, stops 0%
+distance check, corner finder makes markers 1 % smaller              median -0.66 %, range -0.72 to -0.60, stops 100%
+distance check, corner finder makes markers 2 % smaller              median -1.32 %, range -1.41 to -1.22, stops 100%
+distance check, stickers by hand up to 0.5 mm, read with CAD places  median +0.04 %, range -0.31 to +0.29, stops 0%
+two good calibrations, 25 pictures, 0.2 px, 5 numbers: one eye stopped 12% (90 %: focal 0.27 %, centre 1.8 px)
+two good calibrations, 60 pictures, 0.2 px, 5 numbers: one eye stopped 0% (90 %: focal 0.14 %, centre 1.1 px)
+two good calibrations, 60 pictures, 0.35 px, 5 numbers: one eye stopped 8% (90 %: focal 0.25 %, centre 1.7 px)
+two good calibrations, 60 pictures, 0.2 px, 8 numbers: one eye stopped 0% (90 %: focal 0.22 %, centre 0.8 px)

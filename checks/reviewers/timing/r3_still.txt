@@ -1,0 +1,8 @@
+ruler, only the 12 stops (last return to 0 moved away): [1.47, 1.68, 1.68, 1.69, 1.69, 1.68, 1.68, 1.69, 1.69, 1.68, 1.68, 1.64]
+ruler take as in SETUP C5 (home 5 s before and after, twists left out): 14 still stretches
+hold 1.5 s -> [1.22]
+hold 1.7 s -> [1.42]
+hold 1.8 s -> [1.52]
+hold 2.0 s -> [1.72]
+hold 3.0 s -> [2.72]
+refit, five times "5 s still, off, on, 5 s still": 6 stretches of 3 s or more; control without taking it off: 1

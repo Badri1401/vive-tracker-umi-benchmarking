@@ -1,0 +1,42 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# recordings and everything made from them (private)
+takes/
+sessions/
+*-decrypted/
+S_*/
+*.srx
+*.h265
+*.mp4
+calib/
+out/
+demo_out/
+
+# keys
+*.key
+*.pem
+*.credentials
+.env
+
+# working notes, not part of the software
+briefs/
+reviews/
+checks/old/
+
+# local paths of our own recordings
+tests/local_recordings.json
+
+# evidence: scripts and outputs that name our recordings stay local
+checks/reviewers/**/*.py
+checks/reviewers/timing/r2_sway.txt
+checks/bias_real.py
+checks/corner_methods.py
+checks/eye_order*
+checks/picture_times*
+checks/real_cube_recording.*
+checks/stereo_calibration_fit.*
+checks/reviewers/**/*.npz

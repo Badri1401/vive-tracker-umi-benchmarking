@@ -1,0 +1,4 @@
+one marker of the cube +0.0 % in size, others right: cube wrong by median 0.2 mm, 90 % 0.5 mm; turn 0.14 / 0.34 deg | distance check -0.05 %
+one marker of the cube -1.0 % in size, others right: cube wrong by median 0.5 mm, 90 % 1.2 mm; turn 0.22 / 0.36 deg | distance check -0.24 %
+one marker of the cube -2.4 % in size, others right: cube wrong by median 1.2 mm, 90 % 2.6 mm; turn 0.45 / 0.74 deg | distance check -0.53 %
+one marker of the cube -5.0 % in size, others right: cube wrong by median 2.2 mm, 90 % 4.7 mm; turn 0.88 / 1.38 deg | distance check -1.06 %

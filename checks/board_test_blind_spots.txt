@@ -1,0 +1,7 @@
+right lens                         rms per coordinate 0.20 px
+focal length 1 % off, both eyes    rms per coordinate 0.21 px
+centre 10 px off, both eyes        rms per coordinate 0.29 px
+centre 10 px off, one eye          rms per coordinate 4.85 px
+own calibration 0 off by: focal -0.03 %, centre -0.53 -0.06 px | own estimate of its error (sd) f 0.54 px c 0.48 0.59 px
+own calibration 1 off by: focal 0.02 %, centre 0.06 0.39 px | own estimate of its error (sd) f 0.77 px c 0.62 0.62 px
+own calibration 2 off by: focal -0.17 %, centre 1.33 0.56 px | own estimate of its error (sd) f 0.59 px c 0.62 0.64 px

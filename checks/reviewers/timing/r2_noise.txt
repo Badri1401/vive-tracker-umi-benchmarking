@@ -1,0 +1,22 @@
+fine, Vive 0.1 deg in total (sim_sync.py), 200 takes: middle test median 0.36 worst 2.12 | above 2 ms: 0% | burst match lowest 0.994, below 0.90: 0%
+fine, Vive 0.460 deg per axis (SPEC 6), 60 takes  : middle test median 1.59 worst 7.86 | above 2 ms: 42% | burst match lowest 0.986, below 0.90: 0%
+fine, Vive 0.220 deg per axis (4 stations), 60    : middle test median 1.26 worst 5.53 | above 2 ms: 20% | burst match lowest 0.993, below 0.90: 0%
+Vive speed noise 5 deg/s (sim_sync.py)
+    slow accepted 40/40 wrong+accepted 0 match median 0.97
+    normal accepted 40/40 wrong+accepted 0 match median 0.95
+    poses accepted 40/40 wrong+accepted 0 match median 0.97
+0.460 deg per axis over a 33 ms window = 19.5 deg/s
+    slow accepted 40/40 wrong+accepted 0 match median 0.93
+    normal accepted 40/40 wrong+accepted 0 match median 0.90
+    poses accepted 40/40 wrong+accepted 0 match median 0.94
+0.460 deg per axis over a 10 ms window = 65 deg/s
+    slow accepted 0/40 wrong+accepted 0 match median 0.64
+    normal accepted 0/40 wrong+accepted 0 match median 0.59
+    poses accepted 0/40 wrong+accepted 0 match median 0.64
+cube lost in long pieces (mean 4 s), bursts seen, Vive noise 5
+   lost 0.3 slow accepted 40/40 wrong+accepted 0 match median 0.98
+   lost 0.3 normal accepted 40/40 wrong+accepted 0 match median 0.96
+   lost 0.6 slow accepted 40/40 wrong+accepted 0 match median 0.98
+   lost 0.6 normal accepted 40/40 wrong+accepted 0 match median 0.97
+   lost 0.8 slow accepted 40/40 wrong+accepted 0 match median 0.99
+   lost 0.8 normal accepted 40/40 wrong+accepted 0 match median 0.98

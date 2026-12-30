@@ -1,0 +1,120 @@
+{
+ "units": "mm, quaternion x y z w",
+ "_doc": "tracker frame = mount frame of the VIVE Tracker 3.0: origin on the seat face at the 1/4 inch screw, +z out of the seat face (away from the dome), +y towards the pogo pins and the USB-C port, +x completes it (same as i2rt yumi.urdf). Pose = where that frame is in the gripper base frame / in the marker cube frame. Not mirrored between hands: the bracket is, the tracker is not",
+ "V13": {
+  "right_gripper": {
+   "tracker_in_base": {
+    "position": [
+     71.0,
+     15.4,
+     60.0
+    ],
+    "quaternion": [
+     0.991445,
+     0.0,
+     -0.130526,
+     0.0
+    ]
+   },
+   "tracker_in_cube": {
+    "position": [
+     71.0,
+     43.433,
+     83.579
+    ],
+    "quaternion": [
+     0.976384,
+     0.022664,
+     -0.128543,
+     -0.172152
+    ]
+   }
+  },
+  "left_gripper": {
+   "tracker_in_base": {
+    "position": [
+     -71.0,
+     15.4,
+     60.0
+    ],
+    "quaternion": [
+     0.991445,
+     0.0,
+     0.130526,
+     0.0
+    ]
+   },
+   "tracker_in_cube": {
+    "position": [
+     -71.0,
+     43.433,
+     83.579
+    ],
+    "quaternion": [
+     0.976384,
+     -0.022664,
+     0.128543,
+     -0.172152
+    ]
+   }
+  }
+ },
+ "V11": {
+  "right_gripper": {
+   "tracker_in_base": {
+    "position": [
+     71.0,
+     15.4,
+     60.0
+    ],
+    "quaternion": [
+     0.991445,
+     0.0,
+     -0.130526,
+     0.0
+    ]
+   },
+   "tracker_in_cube": {
+    "position": [
+     71.0,
+     43.433,
+     83.579
+    ],
+    "quaternion": [
+     0.976384,
+     0.022664,
+     -0.128543,
+     -0.172152
+    ]
+   }
+  },
+  "left_gripper": {
+   "tracker_in_base": {
+    "position": [
+     -71.0,
+     15.4,
+     60.0
+    ],
+    "quaternion": [
+     0.991445,
+     0.0,
+     0.130526,
+     0.0
+    ]
+   },
+   "tracker_in_cube": {
+    "position": [
+     -71.0,
+     43.433,
+     83.579
+    ],
+    "quaternion": [
+     0.976384,
+     -0.022664,
+     0.128543,
+     -0.172152
+    ]
+   }
+  }
+ }
+}

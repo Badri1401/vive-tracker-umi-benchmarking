@@ -1,0 +1,9 @@
+no fault             two-eye distance against size distance: median +0.02 % (range over 8 takes of 60 pictures -0.04 to +0.06)
+yaw 0.05 deg         two-eye distance against size distance: median +0.69 % (range over 8 takes of 60 pictures +0.62 to +0.76)
+yaw 0.1 deg          two-eye distance against size distance: median +1.38 % (range over 8 takes of 60 pictures +1.33 to +1.49)
+yaw -0.1 deg         two-eye distance against size distance: median -1.35 % (range over 8 takes of 60 pictures -1.45 to -1.22)
+yaw 0.2 deg          two-eye distance against size distance: median +2.78 % (range over 8 takes of 60 pictures +2.66 to +2.99)
+pitch 0.1 deg        two-eye distance against size distance: median +0.01 % (range over 8 takes of 60 pictures -0.05 to +0.06)
+marker 1 % larger    two-eye distance against size distance: median +0.66 % (range over 8 takes of 60 pictures +0.61 to +0.72)
+marker 2 % larger    two-eye distance against size distance: median +1.32 % (range over 8 takes of 60 pictures +1.23 to +1.36)
+eye_order.py test on 090426, share > 0: right order 0.997, WRONG order 1.000

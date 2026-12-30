@@ -1,0 +1,6 @@
+gain 0.7 blur 1.0 z 450: left after correction, % (corrected n of found)
+   ID 20: -0.01 (15 of 15)   ID 21: -0.02 (15 of 15)   ID 22: -0.02 (15 of 15)   ID 23: -0.04 (15 of 15)   ID 24: -0.02 (15 of 15)   ID 25: -0.00 (15 of 15)   ID 26: -0.05 (15 of 15)   ID 27: -0.02 (15 of 15)   ID 29: +0.01 (15 of 15)   ID 30: +0.04 (15 of 15)
+gain 1.35 blur 1.0 z 450: left after correction, % (corrected n of found)
+   ID 20: +0.02 (15 of 15)   ID 21: +0.02 (15 of 15)   ID 22: +0.02 (15 of 15)   ID 23: -0.00 (15 of 15)   ID 24: +0.01 (15 of 15)   ID 25: +0.05 (15 of 15)   ID 26: -0.03 (15 of 15)   ID 27: +0.02 (15 of 15)   ID 29: +0.05 (15 of 15)   ID 30: +0.08 (15 of 15)
+gain 1.35 blur 1.5 z 650: left after correction, % (corrected n of found)
+   ID 20: -0.48 (15 of 15)   ID 21: -0.41 (15 of 15)   ID 22: -0.33 (15 of 15)   ID 23: -0.35 (15 of 15)   ID 24: -0.23 (15 of 15)   ID 25: -0.51 (15 of 15)   ID 26: -0.48 (15 of 15)   ID 27: -0.51 (15 of 15)   ID 29: -0.31 (15 of 15)   ID 30: -0.51 (15 of 15)

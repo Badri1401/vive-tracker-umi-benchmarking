@@ -1,0 +1,4 @@
+slow error 0.46 deg/axis (tau 1.0 s) + jitter 0.06 deg/axis: middle test median 0.53 worst 1.98, above 2 ms 0%, lowest burst match 0.995
+slow error 0.46 deg/axis (tau 0.3 s) + jitter 0.06 deg/axis: middle test median 0.31 worst 1.44, above 2 ms 0%, lowest burst match 0.995
+slow error 0.46 deg/axis (tau 1.0 s) + jitter 0.12 deg/axis: middle test median 0.58 worst 3.59, above 2 ms 4%, lowest burst match 0.995
+slow error 0.46 deg/axis (tau 1.0 s) + jitter 0.2 deg/axis: middle test median 0.81 worst 2.90, above 2 ms 10%, lowest burst match 0.994

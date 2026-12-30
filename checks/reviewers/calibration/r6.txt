@@ -1,0 +1,16 @@
+  sharp         SUBPIX 0.3 (SPEC)    used  73/90 | difference -0.27 % | inwards +0.33 px rms 0.56 | left-eye distance off +0.22 %
+  sharp         SUBPIX 0.15          used  70/90 | difference -0.69 % | inwards +0.40 px rms 0.45 | left-eye distance off +0.76 %
+  sharp         CONTOUR (line fit)   used  73/90 | difference -1.59 % | inwards +0.82 px rms 0.61 | left-eye distance off +1.65 %
+  sharp         APRILTAG (edge fit)  used  82/90 | difference -0.04 % | inwards +0.03 px rms 0.45 | left-eye distance off +0.04 %
+  normal blur   SUBPIX 0.3 (SPEC)    used  77/90 | difference -0.59 % | inwards +0.43 px rms 0.58 | left-eye distance off +0.66 %
+  normal blur   SUBPIX 0.15          used  78/90 | difference -1.19 % | inwards +0.55 px rms 0.61 | left-eye distance off +1.22 %
+  normal blur   CONTOUR (line fit)   used  77/90 | difference -1.98 % | inwards +0.99 px rms 0.75 | left-eye distance off +2.06 %
+  normal blur   APRILTAG (edge fit)  used  85/90 | difference -0.12 % | inwards +0.07 px rms 0.47 | left-eye distance off +0.12 %
+  soft          SUBPIX 0.3 (SPEC)    used  75/90 | difference -1.99 % | inwards +0.76 px rms 0.76 | left-eye distance off +2.07 %
+  soft          SUBPIX 0.15          used  74/90 | difference -2.67 % | inwards +1.11 px rms 1.02 | left-eye distance off +2.84 %
+  soft          CONTOUR (line fit)   used  75/90 | difference -2.87 % | inwards +1.21 px rms 0.90 | left-eye distance off +2.92 %
+  soft          APRILTAG (edge fit)  used  76/90 | difference -0.50 % | inwards +0.19 px rms 0.50 | left-eye distance off +0.51 %
+  over-exposed  SUBPIX 0.3 (SPEC)    used  75/90 | difference -1.46 % | inwards +0.80 px rms 0.69 | left-eye distance off +1.45 %
+  over-exposed  SUBPIX 0.15          used  75/90 | difference -1.73 % | inwards +0.89 px rms 0.78 | left-eye distance off +1.73 %
+  over-exposed  CONTOUR (line fit)   used  75/90 | difference -2.11 % | inwards +1.08 px rms 0.83 | left-eye distance off +2.20 %
+  over-exposed  APRILTAG (edge fit)  used  79/90 | difference -0.75 % | inwards +0.40 px rms 0.55 | left-eye distance off +0.76 %

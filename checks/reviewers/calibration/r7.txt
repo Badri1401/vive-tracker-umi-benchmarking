@@ -1,0 +1,5 @@
+A) distance check with faultless lenses and marker sizes, stickers off by up to 0.5 mm and 0.7 deg, CAD places used (--layout cad)
+  60 cubes: difference 5 to 95 % -0.30 to +0.27 %, stopped 0%
+B) uncertainty with 4 x the noise, 20 poses (planted fault "uncertain")
+  2 stations: leave-one-out 2.53 to 5.20 mm, stopped 100%
+  4 stations: leave-one-out 1.18 to 2.60 mm, stopped 58%

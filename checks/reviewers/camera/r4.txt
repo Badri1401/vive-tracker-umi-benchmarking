@@ -1,0 +1,41 @@
+A) which IDs can the method of SPEC 3.6 correct? sharp picture, 450 mm, 20 each
+  ID 20: found 20, correctable 20, size as found -2.36 %
+  ID 21: found 20, correctable 20, size as found -2.36 %
+  ID 22: found 20, correctable 20, size as found -2.36 %
+  ID 23: found 20, correctable 20, size as found -2.36 %
+  ID 24: found 20, correctable 20, size as found -2.36 %
+  ID 25: found 20, correctable 20, size as found -2.36 %
+  ID 26: found 20, correctable 0, size as found -2.36 %
+  ID 27: found 20, correctable 20, size as found -2.36 %
+  ID 29: found 20, correctable 20, size as found -2.36 %
+  ID 30: found 20, correctable 0, size as found -2.36 %
+B) ID 21, left after correction: est() as stored | with 361 px
+  normal         blur 0.6 z 300: +0.52 | +0.02
+  normal         blur 0.6 z 450: +0.51 | +0.02
+  normal         blur 0.6 z 650: +0.49 | +0.00
+  normal         blur 1.0 z 300: +0.51 | +0.02
+  normal         blur 1.0 z 450: +0.47 | -0.02
+  normal         blur 1.0 z 650: +0.32 | -0.15
+  normal         blur 1.5 z 300: +0.48 | -0.01
+  normal         blur 1.5 z 450: +0.32 | -0.15
+  normal         blur 1.5 z 650: -0.12 | -0.55
+  white clipped  blur 0.6 z 300: +0.51 | +0.03
+  white clipped  blur 0.6 z 450: +0.51 | +0.02
+  white clipped  blur 0.6 z 650: +0.51 | +0.03
+  white clipped  blur 1.0 z 300: +0.51 | +0.02
+  white clipped  blur 1.0 z 450: +0.49 | +0.02
+  white clipped  blur 1.0 z 650: +0.45 | -0.01
+  white clipped  blur 1.5 z 300: +0.50 | +0.02
+  white clipped  blur 1.5 z 450: +0.43 | -0.03
+  white clipped  blur 1.5 z 650: +0.17 | -0.28
+  gamma 2.2      blur 0.6 z 300: +0.51 | +0.02
+  gamma 2.2      blur 0.6 z 450: +0.51 | +0.03
+  gamma 2.2      blur 0.6 z 650: +0.49 | +0.02
+  gamma 2.2      blur 1.0 z 300: +0.50 | +0.02
+  gamma 2.2      blur 1.0 z 450: +0.47 | -0.01
+  gamma 2.2      blur 1.0 z 650: +0.33 | -0.12
+  gamma 2.2      blur 1.5 z 300: +0.47 | -0.00
+  gamma 2.2      blur 1.5 z 450: +0.32 | -0.13
+  gamma 2.2      blur 1.5 z 650: -0.23 | -0.64
+as stored: -0.23 to +0.52, median +0.49 -> constant must lie in +0.19 to +0.27
+361 px: -0.64 to +0.03, median +0.00 -> constant must lie in -0.30 to -0.14

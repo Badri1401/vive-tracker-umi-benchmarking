@@ -1,0 +1,4 @@
+50 pictures from 50 board places, 0.2 px: one eye stopped 2% (90 %: focal 0.18 %, centre 1.6 px)
+50 pictures from 50 board places, 0.35 px: one eye stopped 11% (90 %: focal 0.23 %, centre 1.9 px)
+50 pictures from 12 board places, 0.2 px: one eye stopped 80% (90 %: focal 0.60 %, centre 4.1 px)
+50 pictures from 25 board places, 0.35 px: one eye stopped 82% (90 %: focal 0.60 %, centre 4.0 px)

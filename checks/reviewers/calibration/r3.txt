@@ -1,0 +1,22 @@
+D) leave-one-out uncertainty of good sets. stand T_G_Q limit 1.5 mm, head T_H_C limit 4 mm
+  stand 2 stations 30 poses: T_G_Q 0.80 mm (range 0.67-1.07) 0.18 deg (max 0.23) stopped 0%
+  stand 2 stations 20 poses: T_G_Q 1.04 mm (range 0.69-1.39) 0.22 deg (max 0.26) stopped 0%
+  stand 2 stations 15 poses: T_G_Q 1.31 mm (range 0.74-2.08) 0.28 deg (max 0.33) stopped 25%
+  stand 4 stations 30 poses: T_G_Q 0.41 mm (range 0.33-0.50) 0.10 deg (max 0.12) stopped 0%
+  stand 4 stations 20 poses: T_G_Q 0.58 mm (range 0.44-0.69) 0.12 deg (max 0.15) stopped 0%
+  stand 4 stations 15 poses: T_G_Q 0.64 mm (range 0.49-0.90) 0.15 deg (max 0.18) stopped 0%
+  head 2 stations 30 poses: T_H_C 1.34 mm (range 1.18-2.17) 0.25 deg | true error 1.19 mm 0.22 deg, max 2.61 mm; stopped at 4 mm 0%
+  head 4 stations 30 poses: T_H_C 0.68 mm (range 0.55-0.73) 0.13 deg | true error 0.60 mm 0.10 deg, max 1.31 mm; stopped at 4 mm 0%
+E) head stage with T_G_Q kept: poses NOT turned (+-3 deg), so the 10 deg rule stops them. Is T_H_C still good?
+  2 stations calibrated with turns +-30: test median 6.00 mm, p90 10.44 mm
+  2 stations calibrated with turns +-3: test median 5.61 mm, p90 9.92 mm
+  4 stations calibrated with turns +-30: test median 2.67 mm, p90 4.94 mm
+  4 stations calibrated with turns +-3: test median 2.75 mm, p90 4.88 mm
+F) made-up data with the study noise as WHITE noise at 250/s, averaged over a 2 s hold (500 samples), against constant per pose
+  2 stations constant per pose : test median 1.33 mm 0.72 deg, p90 2.07 mm, uncertainty of T_G_Q 0.79 mm
+  2 stations white, averaged   : test median 0.32 mm 0.16 deg, p90 0.63 mm, uncertainty of T_G_Q 0.21 mm
+  4 stations constant per pose : test median 0.67 mm 0.42 deg, p90 1.14 mm, uncertainty of T_G_Q 0.40 mm
+  4 stations white, averaged   : test median 0.28 mm 0.15 deg, p90 0.71 mm, uncertainty of T_G_Q 0.19 mm
+G) T_W_C from right alone against left alone, nothing wrong: at the camera, and at a point 0.5 m in front of it
+  2 stations: at camera median 1.1 max 3.4 mm, 0.34 deg | at 0.5 m median 0.9 max 2.3 mm
+  4 stations: at camera median 0.7 max 1.7 mm, 0.15 deg | at 0.5 m median 0.5 max 1.0 mm

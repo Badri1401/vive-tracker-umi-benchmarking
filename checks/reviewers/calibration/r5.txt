@@ -1,0 +1,5 @@
+faultless rig, drawn pictures, SPEC detector settings. difference two eyes / marker size, %; limit 0.5
+  sharp                      n 150: median -0.29 % (runs of 50: -0.38 to -0.17) stopped 0% | near <450 mm -0.12, far -0.37 | corners pulled inwards +0.32 px, rms 0.54 px | left-eye distance off +0.30 %
+  normal blur                n 150: median -0.68 % (runs of 50: -0.81 to -0.54) stopped 100% | near <450 mm -0.36, far -0.87 | corners pulled inwards +0.44 px, rms 0.54 px | left-eye distance off +0.71 %
+  soft lens / slight motion  n 150: median -1.85 % (runs of 50: -2.23 to -1.42) stopped 100% | near <450 mm -0.90, far -2.34 | corners pulled inwards +0.75 px, rms 0.80 px | left-eye distance off +1.92 %
+  over-exposed white         n 150: median -1.59 % (runs of 50: -1.73 to -1.36) stopped 100% | near <450 mm -1.10, far -1.81 | corners pulled inwards +0.79 px, rms 0.62 px | left-eye distance off +1.61 %

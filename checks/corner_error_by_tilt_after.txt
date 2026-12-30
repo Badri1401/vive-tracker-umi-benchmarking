@@ -1,0 +1,33 @@
+AFTER the change of 30 Dec, 22:50 (seeds 101 and 102, never used for tuning)
+blur 0.8 seed 101
+  tilt 0-25: n 47 own 47 | centre dx -0.00 dy -0.00 | half size short +0.01 long +0.01 (raw -0.13 -0.17) | corner rms 0.02 px | half short side 25.1 px
+  tilt 25-45: n 46 own 46 | centre dx -0.00 dy +0.00 | half size short +0.01 long +0.01 (raw -0.12 -0.23) | corner rms 0.02 px | half short side 20.4 px
+  tilt 45-60: n 18 own 18 | centre dx -0.00 dy +0.00 | half size short +0.01 long +0.00 (raw -0.14 -0.33) | corner rms 0.03 px | half short side 14.1 px
+  tilt 60-70: n 40 own 40 | centre dx +0.00 dy +0.00 | half size short +0.00 long -0.01 (raw -0.37 -0.45) | corner rms 0.05 px | half short side 9.8 px
+  tilt 70-80: n 47 own 44 | centre dx +0.00 dy -0.00 | half size short -0.00 long -0.06 (raw -0.51 -0.62) | corner rms 0.18 px | half short side 6.5 px
+  pose from found 1 markers: 0.04 mm 0.07 deg (n 8) 2 markers: 0.07 mm 0.07 deg (n 27) 3 markers: 0.17 mm 0.13 deg (n 15)
+  pose from true+0.1px 1 markers: 0.28 mm 0.69 deg (n 8) 2 markers: 0.13 mm 0.09 deg (n 26) 3 markers: 0.14 mm 0.08 deg (n 16)
+blur 0.8 seed 102
+  tilt 0-25: n 43 own 43 | centre dx +0.00 dy +0.00 | half size short +0.01 long +0.01 (raw -0.14 -0.16) | corner rms 0.02 px | half short side 22.1 px
+  tilt 25-45: n 54 own 54 | centre dx -0.00 dy -0.00 | half size short +0.01 long +0.01 (raw -0.13 -0.22) | corner rms 0.02 px | half short side 19.4 px
+  tilt 45-60: n 13 own 13 | centre dx +0.00 dy -0.00 | half size short +0.01 long +0.01 (raw -0.07 -0.45) | corner rms 0.04 px | half short side 12.3 px
+  tilt 60-70: n 42 own 42 | centre dx +0.00 dy -0.00 | half size short -0.00 long -0.03 (raw -0.40 -0.49) | corner rms 0.06 px | half short side 9.4 px
+  tilt 70-80: n 43 own 41 | centre dx +0.00 dy -0.01 | half size short +0.00 long -0.11 (raw -0.55 -0.58) | corner rms 0.26 px | half short side 6.7 px
+  pose from found 1 markers: 0.05 mm 0.04 deg (n 11) 2 markers: 0.05 mm 0.04 deg (n 25) 3 markers: 0.31 mm 0.09 deg (n 14)
+  pose from true+0.1px 1 markers: 0.30 mm 0.47 deg (n 11) 2 markers: 0.13 mm 0.07 deg (n 25) 3 markers: 0.20 mm 0.10 deg (n 14)
+blur 1.5 seed 101
+  tilt 0-25: n 53 own 53 | centre dx +0.00 dy -0.00 | half size short -0.00 long -0.00 (raw -0.49 -0.44) | corner rms 0.03 px | half short side 23.6 px
+  tilt 25-45: n 42 own 42 | centre dx -0.00 dy -0.00 | half size short +0.00 long -0.01 (raw -0.56 -0.48) | corner rms 0.04 px | half short side 18.3 px
+  tilt 45-60: n 14 own 14 | centre dx +0.01 dy +0.00 | half size short -0.00 long -0.02 (raw -0.93 -0.46) | corner rms 0.08 px | half short side 16.5 px
+  tilt 60-70: n 22 own 21 | centre dx +0.02 dy +0.00 | half size short -0.02 long -0.16 (raw -1.05 -1.09) | corner rms 0.24 px | half short side 10.4 px
+  tilt 70-80: n 13 own 13 | centre dx +0.02 dy -0.00 | half size short -0.02 long -0.24 (raw -0.64 -2.11) | corner rms 0.75 px | half short side 7.6 px
+  pose from found 1 markers: 0.09 mm 0.11 deg (n 30) 2 markers: 0.24 mm 0.20 deg (n 13) 3 markers: 0.53 mm 0.28 deg (n 7)
+  pose from true+0.1px 1 markers: 0.30 mm 0.30 deg (n 30) 2 markers: 0.27 mm 0.09 deg (n 12) 3 markers: 0.15 mm 0.06 deg (n 8)
+blur 1.5 seed 102
+  tilt 0-25: n 51 own 51 | centre dx +0.00 dy -0.00 | half size short -0.00 long -0.00 (raw -0.49 -0.44) | corner rms 0.04 px | half short side 22.6 px
+  tilt 25-45: n 42 own 42 | centre dx +0.00 dy +0.00 | half size short -0.00 long -0.01 (raw -0.51 -0.43) | corner rms 0.04 px | half short side 21.3 px
+  tilt 45-60: n 15 own 15 | centre dx -0.00 dy +0.00 | half size short +0.02 long -0.04 (raw -1.00 -0.55) | corner rms 0.08 px | half short side 14.6 px
+  tilt 60-70: n 35 own 35 | centre dx +0.03 dy -0.02 | half size short -0.02 long -0.13 (raw -1.06 -1.26) | corner rms 0.19 px | half short side 10.4 px
+  tilt 70-80: n 16 own 16 | centre dx +0.03 dy -0.03 | half size short +0.01 long -0.27 (raw -0.54 -1.83) | corner rms 0.44 px | half short side 8.8 px
+  pose from found 1 markers: 0.08 mm 0.11 deg (n 23) 2 markers: 0.30 mm 0.25 deg (n 18) 3 markers: 0.31 mm 0.16 deg (n 9)
+  pose from true+0.1px 1 markers: 0.28 mm 0.38 deg (n 23) 2 markers: 0.11 mm 0.10 deg (n 18) 3 markers: 0.16 mm 0.06 deg (n 9)

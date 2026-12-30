@@ -1,0 +1,25 @@
+A) bar test, limit "within 2 mm and 0.5 deg typically", trackers STILL-noise only, relative pose against its mean
+  2 stations bar 150 mm: median 1.70 mm 0.99 deg, p90 2.94 1.62
+  2 stations bar 300 mm: median 3.02 mm 1.01 deg, p90 5.41 1.62
+  2 stations bar 500 mm: median 4.80 mm 1.00 deg, p90 8.79 1.59
+  4 stations bar 150 mm: median 0.77 mm 0.48 deg, p90 1.38 0.79
+  4 stations bar 300 mm: median 1.39 mm 0.48 deg, p90 2.55 0.78
+  4 stations bar 500 mm: median 2.32 mm 0.48 deg, p90 4.25 0.78
+B) still rule 10 mm/s and 2 deg/s, tracker perfectly still, 1 s at 250/s, white noise per sample; share of 1 s holds in which the speed never passes the limit
+  jitter 0.02 mm 0.005 deg per axis -> 4 ms: 0% 20 ms: 100% 100 ms: 100% 200 ms: 100%
+  jitter 0.05 mm 0.02 deg per axis -> 4 ms: 0% 20 ms: 0% 100 ms: 100% 200 ms: 100%
+  jitter 0.1 mm 0.03 deg per axis -> 4 ms: 0% 20 ms: 0% 100 ms: 99% 200 ms: 100%
+  jitter 0.435 mm 0.46 deg per axis -> 4 ms: 0% 20 ms: 0% 100 ms: 0% 200 ms: 0%
+C) ruler "away" lying on the table, camera looking down at an angle: angle between ruler and optical axis; focal length 1 % off, limit 0.5 %
+   0 deg no fault   slope -0.02 % fails 0% (n 150)
+   0 deg focal 1 %  slope -1.01 % fails 100% (n 150)
+   0 deg marker 1 % slope -0.31 % fails 7% (n 150)
+  30 deg no fault   slope +0.01 % fails 0% (n 150)
+  30 deg focal 1 %  slope -0.74 % fails 97% (n 150)
+  30 deg marker 1 % slope -0.30 % fails 4% (n 150)
+  45 deg no fault   slope +0.00 % fails 0% (n 150)
+  45 deg focal 1 %  slope -0.49 % fails 47% (n 150)
+  45 deg marker 1 % slope -0.30 % fails 3% (n 150)
+  60 deg no fault   slope +0.00 % fails 0% (n 150)
+  60 deg focal 1 %  slope -0.22 % fails 0% (n 150)
+  60 deg marker 1 % slope -0.33 % fails 0% (n 150)
