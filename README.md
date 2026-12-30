@@ -43,7 +43,7 @@ Also: a heavy table, a heavy stand for the camera, a steel ruler, a stiff flat p
 
 ## Install and try it without hardware
 
-The repository is private. You need a GitHub account that was given access, and git must be logged in to it (`gh auth login`), or somebody gives you the folder as a zip.
+The repository is public: no GitHub account is needed. Without git, use "Code", "Download ZIP" on the GitHub page.
 
 ```bash
 git clone https://github.com/Badri1401/vive-tracker-umi-benchmarking.git
@@ -84,7 +84,7 @@ The guide explains each step, with moving pictures. This is the order, and what 
 
 | Step | What you do | Ready before | You have afterwards |
 |---|---|---|---|
-| 1 | Install the software, run `demo.py` | Linux PC, access to this repository | a working chain on made-up data |
+| 1 | Install the software, run `demo.py` | Linux PC, internet | a working chain on made-up data |
 | 2 | Print and measure markers and board | printer, steel ruler, flat plate | ten markers on the cubes, the board on its plate |
 | 3 | Fit brackets and trackers | step 2, two printed brackets, screws | two grippers, all markers uncovered |
 | 4 | Fix the base stations | wall mounts or strong clamps | two stations in the front corners |
