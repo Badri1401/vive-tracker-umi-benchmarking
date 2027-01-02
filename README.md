@@ -1,5 +1,7 @@
 # Vive Tracker against marker cube, on the UMI gripper
 
+> **Jetson version and first results (2 January 2027):** see [jetson/README.md](jetson/README.md) for the results of tasks 0 to 3 and what is different there. On those cubes the ArUco stickers are not in the design places.
+
 How exactly does the head camera find the UMI gripper from its marker cube? This project answers that with a **Vive Tracker 3.0** on the same gripper as the comparison. It can also give the gripper position from the Vive when the cube is hidden.
 
 > **At the rig, open [`GUIDE.html`](GUIDE.html)** in a browser: download the repository first, then double-click the file or type `xdg-open GUIDE.html`. GitHub shows only its source text. It leads you through everything step by step: all prerequisites on top, 15 steps with tick boxes, **moving 3D pictures of the real gripper**, every command to copy, and what to do for every STOP message. It works offline.

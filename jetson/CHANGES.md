@@ -15,12 +15,13 @@ Compared with commit `4e29a15`. The new files are in `jetson/`, except `log_surv
 
 ## Software
 
-**No file of the original code was changed.** Only `.gitignore` is edited.
+**No file of the original code was changed.** Only `.gitignore` and `README.md` (a pointer to this folder) are edited.
 
 | Changed | What |
 |---|---|
 | `jetson/rig.json` (new) | our values: marker size 37.96 mm (caliper) instead of 38.0 for all ten markers. The original `rig.json` is unchanged, because two of the project's tests need its 38.0 mm. Serial numbers are left empty |
 | `.gitignore` | also ignores files read from recordings |
+| `README.md` | a pointer to the `jetson` folder near the top |
 
 | Added | Why |
 |---|---|

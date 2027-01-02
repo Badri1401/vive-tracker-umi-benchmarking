@@ -6,6 +6,22 @@ The benchmark on a Jetson Orin NX with libsurvive instead of SteamVR: a head-wor
 - Background only: [trial run of 1 January](reports/Final_run_report.pdf), made before the benchmark
 - **Changes from the original, including the ArUco stickers:** [CHANGES.md](CHANGES.md)
 
+## What is different from `main`
+
+| Topic | `main` | Here |
+|---|---|---|
+| ArUco stickers | design places | nine of ten on another face or turned (next section) |
+| Marker size | 38.0 mm | 37.96 mm, by caliper, in `jetson/rig.json` |
+| Computer and tracking | Linux PC with SteamVR | Jetson Orin NX with libsurvive |
+| Recording | `log_vive.py` and StereoRX | `log_survive.py` and `jetson/tools/record_take.py`, both on one clock |
+| Time sync | wrist twists, `sync.py` | fixed 90 ms soft-sync, applied after every recording |
+| Sticker places and tracker offsets | from CAD and 30 + 20 poses | measured from recordings of our cubes |
+| Head tracker to camera | separate calibration | measured at the start of every recording |
+| Base stations | over 2 m high; 4 for a head test verdict | 2, about 1.20 m high |
+| Report | `compare.py`, pass or fail | `bench.py`, error figures without a verdict |
+
+No original code is changed. Only `.gitignore` and a pointer in the main `README.md` are edited; everything else is new. Full list, with every sticker and script: [CHANGES.md](CHANGES.md). Line by line: [compare with main](https://github.com/Badri1401/vive-tracker-umi-benchmarking/compare/main...jetson-benchmark).
+
 ## Important: the ArUco stickers are not where this project expects them
 
 Nine of the ten stickers on our cubes sit on another face, or are turned, compared with `MARKERS.md` and `rig.json`. They are firmly fixed.
