@@ -45,9 +45,10 @@ Nine of the ten stickers on our cubes sit on another face, or are turned, compar
 | Position | 5.2 / 8.5 mm | 6.2 / 10.2 mm |
 | Rotation | 1.6 / 4.0 deg | 4.6 / 6.1 deg |
 | Camera delay behind the tracker log | 88 to 90 ms | 88 to 91 ms |
-| Timing error remaining after the 90 ms soft-sync | 2 ms | 2 ms |
+| Timing error remaining after the 90 ms soft-sync | up to 1.6 ms | up to 2.4 ms |
+| Within 10 mm of Vive (cube not seen counts as a miss) | 90% | 82.5% |
 
-Provisional: one round, two base stations, and a lens calibration that did not pass the project's own limit. Vive is the reference, not the truth. The left gripper has a constant turn of about 4.6 degrees that is not corrected in this table. Used live, the camera's answer is about 320 ms late.
+Provisional: one round, two base stations, and a lens calibration that did not pass the project's own limit. Vive is the reference, not the truth. The left gripper has a constant turn of about 4 degrees that is not corrected in this table. Used live, the camera's answer is about 320 ms late.
 
 ### By task
 
@@ -62,7 +63,11 @@ Each pair is typical / 9 of 10 under.
 
 - **Sync:** 90 ms works for both grippers in every task. The head tracker is 4 to 6 ms off, just past our 5 ms target in the test tube task.
 - **Speed:** fast movement does not make the position worse.
-- **Left gripper:** removing its constant turn brings its rotation from 4.6 to 1.4 deg (typical).
+- **Left gripper:** removing its constant turn (about 4 deg) brings its typical rotation from 4.6 to 1.4 deg. It does not change its position difference, whose cause is not known.
+- **Against the guide's simulation** (head camera, two stations: 5.8 / 10.2 mm, 1.1 / 1.6 deg): position is better on the right and about equal on the left; rotation is worse on both.
+- **Head tracker fit:** its place on the camera is fitted on both grippers, which do not fully agree. Fitted on the right only, the right gives 4.0 / 7.7 mm and the left 8.0 / 15.2 mm.
+- **Lens calibration:** about 59% of left and 17% of right readings lie in picture regions where its check had few points.
+- **Not done:** the 10-minute still test (two 3-minute ones instead), the offset poses and `compare.py`. This is not an official pass.
 - **Joined Lego blocks:** the distance between the grippers stayed steady to about 1 to 2 mm on both paths.
 - **Task 3:** the right gripper comes from a repeat (`bench_fast_1b`), because in the first recording the camera pointed too low and saw its cube in only 74% of pictures.
 - **Against the guide:** it has no pass or fail for a head camera with two stations. Its limit for four stations (4 / 7 mm, 1 / 2 deg) is not met.
@@ -81,7 +86,7 @@ Each pair is typical / 9 of 10 under.
        python raw_read.py my_take --step 3 --jobs 5
        python bench.py my_take OPENING_SECONDS STOP_SECONDS out.npz
 
-`bench_stats.py` and `bench_report.py` are written for the five takes of this benchmark. The live dashboard goes in `~/libsurvive/tools/live_tracker`.
+`bench_stats.py`, `bench_check.py` and `bench_report.py` are written for the five takes of this benchmark. The live dashboard goes in `~/libsurvive/tools/live_tracker`.
 
 ## Not in this repository
 

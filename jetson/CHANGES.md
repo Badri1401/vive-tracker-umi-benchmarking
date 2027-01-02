@@ -33,7 +33,7 @@ Compared with commit `4e29a15`. The new files are in `jetson/`, except `log_surv
 | `soft_sync.py` | corrects the camera delay (90 ms) and pairs each picture with the trackers; runs by itself after each recording |
 | `trim_take.py` | ends a take before the head mount is taken off |
 | `camera_delay.py`, `tracker_delay.py`, `stream_delays.py` | measure the delay of each tracker |
-| `bench.py`, `bench_stats.py`, `bench_report.py` | the benchmark of tasks 0 to 3 and its report |
+| `bench.py`, `bench_stats.py`, `bench_check.py`, `bench_report.py` | the benchmark of tasks 0 to 3 and its report |
 | `live_tracker/` | live dashboard, with a 3D view of the grippers and their stickers |
 | `ffmpeg_wrapper.sh`, used as `.venv/bin/ffmpeg` | the Jetson's ffmpeg is older than the project expects |
 
