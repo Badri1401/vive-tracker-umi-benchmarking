@@ -1,0 +1,6 @@
+take,successes,notes
+bench_basic_1,,order differed; head mount off after 390 s
+bench_tubes_1,4 of 6,2 missed the hole in the rack; log stall 0.9 s at 173 s
+bench_lego_1,5 of 5,no twists between rounds 3 and 4; no resting look-around at the start; trimmed at 170 s
+bench_fast_1,20 of 20,boxes 5 cm apart; pick and place points about 30 cm apart; left gripper once freed a block stuck in the right gripper; camera pointed too low: right cube out of view 70-120 s; trimmed at 230 s
+bench_fast_1b,,repeat of the right gripper part with the camera tilted up; trimmed at 203 s

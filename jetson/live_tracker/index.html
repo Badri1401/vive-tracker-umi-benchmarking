@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vive live tracker</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b1216; --bg-lit:#1c2e37; --panel:rgba(17,27,33,.93); --raise:#22333c; --edge:#2a3c45;
+  --ink:#ecf3f4; --muted:#93a7ae; --grid:#6f8b96; --body:#a9bcc3; --station:#cfe3e9;
+  --x:#eb6263; --y:#2fc044; --z:#4b9df2;
+  --t0:#e76624; --t1:#338ced; --t2:#00a888; --on-accent:#160a03;
+  --good:#0aac23; --warn:#fbb315; --bad:#dc3c3d;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:#cfdadd; --bg-lit:#f6fafa; --panel:rgba(255,255,255,.95); --raise:#e6eef0; --edge:#cbd7da;
+  --ink:#132026; --muted:#53676e; --grid:#6c858e; --body:#5d717a; --station:#2d434c;
+  --x:#d03435; --y:#008a17; --z:#1f6fd0;
+  --t0:#f47230; --t1:#257de0; --t2:#00b894;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { height:100%; }
+body { margin:0; color:var(--ink); font:14px/1.4 Ubuntu, "Segoe UI", system-ui, sans-serif; overflow:hidden;
+  background:radial-gradient(ellipse 60% 62% at 50% 46%, var(--bg-lit), var(--bg)); }
+#view, #floor { position:fixed; inset:0; width:100%; height:100%; }
+#view { cursor:grab; touch-action:none; }
+#view:active { cursor:grabbing; }
+#ui { position:relative; height:100%; display:grid; gap:12px; padding:14px; pointer-events:none;
+  grid-template:auto minmax(0,1fr) auto / 272px minmax(0,1fr) 292px;
+  grid-template-areas:"head head head" "left mid right" "left dock right"; }
+#ui > * > *, .panel { pointer-events:auto; }
+header { grid-area:head; display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+h1 { font-size:20px; font-weight:500; letter-spacing:-.01em; margin:0 6px 0 4px; }
+h2 { font-size:14px; font-weight:500; margin:0 0 10px; }
+.panel { background:var(--panel); border:1px solid var(--edge); border-radius:14px; padding:14px 16px; }
+.col { display:flex; flex-direction:column; gap:12px; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--edge) transparent; }
+.col > * { flex:none; }
+#left { grid-area:left; } #right { grid-area:right; }
+
+.chip { display:flex; align-items:center; gap:9px; height:36px; padding:0 14px 0 10px; border-radius:18px; background:var(--panel); border:1px solid var(--edge); }
+#status i { width:20px; height:20px; border-radius:50%; font:700 13px/20px system-ui, sans-serif; text-align:center; color:#fff; background:var(--muted); }
+#status { font-weight:500; }
+#status.good i { background:var(--good); } #status.warn i { background:var(--warn); color:#1d1400; } #status.bad i { background:var(--bad); }
+#status.warn { border-color:var(--warn); } #status.bad { border-color:var(--bad); }
+#rec { display:flex; align-items:center; gap:9px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#trails span { align-self:center; padding:0 4px 0 11px; color:var(--muted); font-size:14px; } #trails [data-t]::before { content:''; display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:50%; border:2px solid var(--c); } #trails [aria-pressed=true]::before { background:var(--c); }
+#status { min-width:0; } #status span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#rec i { width:11px; height:11px; border-radius:50%; background:var(--bad); }
+#rec.on { border-color:var(--bad); } #rec.on i { border-radius:2px; animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.3; } }
+.push { margin-left:auto; }
+button, select { font:inherit; font-weight:500; color:inherit; height:36px; padding:0 14px; border-radius:18px; border:1px solid var(--edge); background:var(--panel); cursor:pointer; transition:background .15s, transform .1s; }
+button:hover { background:var(--raise); } button:active { transform:scale(.97); }
+button:disabled { opacity:.45; cursor:default; transform:none; }
+#theme { width:36px; padding:0; font-size:18px; line-height:1; }
+#mark { background:var(--t0); border-color:var(--t0); color:var(--on-accent); padding-right:8px; }
+#mark:hover:enabled { filter:brightness(1.1); }
+kbd { font:inherit; font-size:12px; margin-left:8px; padding:2px 8px; border-radius:10px; background:rgba(0,0,0,.18); }
+:focus-visible { outline:2px solid var(--t1); outline-offset:2px; }
+.seg { display:flex; padding:3px; border-radius:18px; background:var(--panel); border:1px solid var(--edge); }
+.seg button { height:28px; border:0; background:none; padding:0 13px; }
+.seg button[aria-pressed=true] { background:var(--raise); }
+
+#pos { display:grid; grid-template-columns:22px repeat(var(--n,1),minmax(0,1fr)); align-items:baseline; gap:3px 8px; }
+#pos span { font-size:17px; font-weight:500; } #pos button { display:none; }
+#pos b { font-size:38px; line-height:1.12; font-weight:300; letter-spacing:-.02em; text-align:right; font-variant-numeric:tabular-nums; } #pos .old { color:var(--muted); }
+#pos.multi b { font-size:23px; line-height:1.4; font-weight:400; letter-spacing:0; }
+#pos.multi button { display:block; height:30px; padding:0 8px; font-size:14px; white-space:nowrap; background:none; border-color:transparent; } #pos.multi button[aria-pressed=true] { background:var(--raise); }
+#pos button::before, .who:not([data-who=""])::after { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--c); margin-right:7px; }
+.who { display:flex; justify-content:space-between; } .who:not([data-who=""])::after { content:attr(data-who); width:auto; height:auto; margin:0; border-radius:0; background:none; color:var(--muted); font-weight:400; border-bottom:2px solid var(--c); }
+#gap { margin-top:12px; padding-top:11px; border-top:1px solid var(--edge); } #gap span { display:block; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; } #gap b { font-size:30px; font-weight:300; letter-spacing:-.02em; line-height:1.25; font-variant-numeric:tabular-nums; }
+.dials { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; }
+.dials svg { display:block; width:100%; }
+.dials circle { fill:none; stroke:var(--edge); stroke-width:3; } .dials .tick { stroke:var(--muted); stroke-width:1.5; }
+.dials .hand { stroke:var(--ink); stroke-width:3; stroke-linecap:round; } .dials .arc { fill:none; stroke:var(--t0); stroke-width:3; stroke-linecap:round; }
+.dials b { display:block; margin-top:6px; font-size:17px; font-weight:500; font-variant-numeric:tabular-nums; } .dials span { color:var(--muted); font-size:13px; }
+dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:7px 12px; } dt { color:var(--muted); } dd { margin:0; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
+.note { color:var(--muted); font-size:13px; margin:10px 0 0; overflow-wrap:anywhere; }
+.station + .station { margin-top:14px; }
+.station div { display:flex; justify-content:space-between; gap:8px; } .station span { color:var(--muted); font-variant-numeric:tabular-nums; }
+.meter { height:6px; border-radius:3px; background:var(--raise); margin:7px 0 6px; overflow:hidden; }
+.meter i { display:block; height:100%; width:100%; border-radius:3px; background:var(--station); transform-origin:left; transform:scaleX(0); transition:transform .4s; }
+.off .meter i { background:var(--bad); }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+td, th { padding:5px 0; text-align:right; font-weight:400; } th { color:var(--muted); font-size:13px; padding-top:0; }
+td:first-child, th:first-child { text-align:left; } td:last-child { font-weight:500; } td { border-top:1px solid var(--edge); }
+
+#posCard { order:-2; } #tri.on { order:-1; } #tri { order:1; } #tri.on { border-color:var(--t0); }
+#tri .note { margin:0 0 10px; } #tri dl { margin-top:10px; } #triSay { font-size:19px; line-height:1.3; margin:0 0 10px; } #triHold { background:var(--t0) !important; transition:none !important; }
+.legs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; } .legs label { color:var(--muted); font-size:13px; }
+.legs input { width:100%; margin-top:4px; height:36px; padding:0 10px; font:inherit; font-size:16px; color:var(--ink); background:var(--raise); border:1px solid var(--edge); border-radius:9px; }
+.go { background:var(--t0); border-color:var(--t0); color:var(--on-accent); } .go:hover { background:var(--t0); filter:brightness(1.1); } #triForm .go { width:100%; }
+#triButtons { display:flex; gap:8px; margin-top:12px; } #triForm:not(:nth-child(2)) { margin-top:14px; } #triButtons .go { flex:1; } #triNote:empty { display:none; } #triNote { margin:10px 0 0 !important; }
+#legend { grid-area:mid; align-self:end; justify-self:center; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; padding:5px 14px; border-radius:15px; background:var(--panel); color:var(--muted); font-size:13px; }
+#scale { color:var(--ink); font-weight:500; } #key { color:var(--ink); } #key i { display:inline-block; width:22px; height:0; margin:0 7px 4px 0; border-top:3px solid var(--t0); } #key .true { border-top:2px dashed var(--ink); } #key .got { margin-left:14px; }
+#ui > #legend { pointer-events:none; } #big { margin:0 0 10px; } #big b { display:block; font-size:34px; font-weight:300; letter-spacing:-.02em; line-height:1.15; } #big span { color:var(--muted); }
+#dock { grid-area:dock; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.chart { padding:11px 14px 8px; }
+.chart div { display:flex; justify-content:space-between; align-items:baseline; gap:6px; white-space:nowrap; } .chart span { color:var(--muted); font-size:13px; }
+.chart b { font-size:17px; font-weight:500; font-variant-numeric:tabular-nums; }
+.chart canvas { display:block; width:100%; height:86px; margin-top:4px; cursor:crosshair; }
+@media (max-width:1400px) { .hint { display:none; } }
+@media (max-width:1180px) { h1 { font-size:17px; } header { gap:8px; } header button, .seg button { padding:0 11px; } #mark { padding:0 14px; } #mark kbd { display:none; } #dock { grid-template-columns:1fr 1fr; } .chart canvas { height:54px; } }
+@media (max-width:900px) {
+  body { overflow:auto; } #view, #floor { position:absolute; height:66vh; }
+  #ui { height:auto; grid-template:auto 54vh auto auto auto / minmax(0,1fr); grid-template-areas:"head" "mid" "dock" "left" "right"; }
+  .col { overflow:visible; } .push { margin-left:0; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="floor" aria-hidden="true"></canvas>
+<canvas id="view" aria-label="3D view of the tracker and base stations"></canvas>
+<div id="ui">
+  <header>
+    <h1>Vive live tracker</h1>
+    <div id="status" class="chip" role="status"><i>…</i><span>Connecting</span></div>
+    <button id="rec" disabled><i></i><span>Record</span></button>
+    <div class="seg push" id="zoom" role="group" aria-label="Zoom"><button data-z="room" aria-pressed="true">Whole room</button><button data-z="close" aria-pressed="false">Close up</button><button data-z="tri" id="zTri" aria-pressed="false" hidden>Triangle</button></div>
+    <div class="seg" id="views" role="group" aria-label="View">
+      <button data-v="3d" aria-pressed="true">3D</button><button data-v="top" aria-pressed="false">Top</button><button data-v="side" aria-pressed="false">Side</button>
+    </div>
+    <button id="theme" aria-label="Switch between dark and light theme" title="Switch theme">◐</button>
+    <div class="seg" id="trails" role="group" aria-label="Trails"><span>Trail</span><button id="clear">Clear</button></div>
+    <button id="mark">Mark point<kbd>M</kbd></button>
+  </header>
+  <div class="col" id="left">
+    <section class="panel" id="tri"><h2>Triangle check</h2>
+      <div id="triRun" hidden><p id="triSay"></p><div class="meter"><i id="triHold"></i></div><p class="note" id="triSub"></p></div>
+      <p id="big" hidden><b></b><span>average error at the corners</span></p>
+      <table id="triSides"></table><dl id="triStats"></dl>
+      <div id="triButtons" hidden><button id="triEnd" class="go">Finish</button><button id="triStop">Cancel</button></div>
+      <p class="note" id="triNote" role="status"></p>
+      <form id="triForm"><p class="note" id="triIntro">Rest the tracker at your base point. That becomes 0, 0, 0. Then trace the triangle.</p>
+        <div class="legs"><label>Side 1 (mm)<input id="leg1" type="number" min="20" max="5000" step="0.01" value="154.22" required></label>
+        <label>Side 2 (mm)<input id="leg2" type="number" min="20" max="5000" step="0.01" value="154.22" required></label></div>
+        <button class="go" id="triGo">Set zero and start</button></form></section>
+    <section class="panel" id="posCard"><h2 id="posTitle">Position</h2><div id="pos"></div><div id="gap" hidden><span>Between L and R</span><b></b><span></span></div></section>
+    <section class="panel"><h2 class="who" data-who="">Rotation</h2><div class="dials" id="rot"></div></section>
+    <section class="panel"><h2 class="who" data-who="">Motion</h2><dl id="motion"></dl></section>
+  </div>
+  <div class="col" id="right">
+    <section class="panel"><h2 class="who" data-who="">Base stations</h2><div id="stations"></div></section>
+    <section class="panel"><h2 class="who" data-who="">Tracking quality</h2><dl id="quality"></dl>
+      <p class="note">Steadiness is how much a still tracker wobbles. It does not show calibration error.</p></section>
+    <section class="panel"><h2>Marked points</h2><table id="marks"></table><p class="note" id="markNote"></p></section>
+    <section class="panel"><h2>Recording</h2><dl id="saving"></dl><p class="note" id="folder"></p></section>
+  </div>
+  <div id="legend"><span id="key" hidden><i class="true"></i>True triangle<i class="got"></i>Measured</span><span id="scale"></span><span class="hint">Drag to rotate, right-drag to move, scroll to zoom</span></div>
+  <div id="dock"></div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const put = (e, text) => { if (e.textContent !== text) e.textContent = text; };
+const num = (v, d = 1) => v == null || !isFinite(v) ? '–' : v.toFixed(d).replace(/^-(0(\.0*)?)$/, '$1');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const WINDOW = 20, TRAIL = 60, color = {}, tracks = {};   // tracks: name -> [[t, x, y, z, speed], ...]
+let pageVersion = null, zero = [0, 0, 0], snap = null, lastMsg = 0, chosen = null, marks = [], hoverX = null, trailFrom = 0, markedAt = -1e9;
+
+function theme(name) {
+  document.documentElement.dataset.theme = name; localStorage.setItem('theme', name);
+  const s = getComputedStyle(document.documentElement);
+  for (const c of ['bg','ink','muted','edge','grid','body','station','x','y','z','t0','t1','t2','raise']) color[c] = s.getPropertyValue('--' + c).trim();
+}
+theme(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+$('theme').onclick = () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+const order = name => name === 'L' ? 0 : name === 'R' ? 1 : Math.min(2, /^Tracker \d+$/.test(name) ? name.slice(8) - 1 : Math.max(0, Object.keys(tracks).indexOf(name)));   // colour follows the tracker, not the order of arrival
+const colorOf = name => color['t' + order(name)];
+const live = () => snap ? Object.entries(snap.trackers).filter(([, t]) => t.pos) : [];
+const fresh = t => t && !t.waiting && t.age < .5;
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const fade = (hex, a) => `rgba(${rgb(hex)},${a})`;
+
+// ---- data ----
+const source = new EventSource('/stream');
+source.addEventListener('hello', e => {
+  const h = JSON.parse(e.data);
+  if (pageVersion && h.page !== pageVersion) return location.reload();   // the program was updated
+  pageVersion = h.page;
+  for (const k in tracks) delete tracks[k];
+  Object.assign(tracks, h.history);
+  marks = h.marks; drawMarks();
+});
+source.onmessage = e => {
+  snap = JSON.parse(e.data); lastMsg = performance.now();
+  for (const [name, tr] of Object.entries(snap.trackers)) {
+    const list = tracks[name] ||= [], end = list.length ? list[list.length - 1][0] : -1;
+    for (const p of tr.pts) if (p[0] > end) list.push(p);
+    let n = 0; while (n < list.length && snap.t - list[n][0] > TRAIL) n++;
+    if (n) list.splice(0, n);
+  }
+  zero = snap.zero || [0, 0, 0];
+  if (!chosen || !snap.trackers[chosen]) chosen = Object.keys(snap.trackers)[0] || null;
+};
+
+// ---- panels ----
+const dials = ['Roll', 'Pitch', 'Yaw'].map(n => {
+  const d = el('div'), v = el('b', '–');
+  d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path class="tick" d="M32 8v5M56 32h-5M32 56v-5M8 32h5"/><path class="arc"/><path class="hand" d="M32 32V14"/></svg>';
+  d.append(v, el('span', n)); $('rot').append(d);
+  return deg => {
+    put(v, deg == null ? '–' : num(deg) + '°'); const a = deg || 0, r = a * Math.PI / 180;
+    d.querySelector('.hand').setAttribute('transform', `rotate(${a.toFixed(1)} 32 32)`);
+    d.querySelector('.arc').setAttribute('d', Math.abs(a) < .5 ? '' : `M32 4A28 28 0 0 ${a > 0 ? 1 : 0} ${(32 + 28 * Math.sin(r)).toFixed(2)} ${(32 - 28 * Math.cos(r)).toFixed(2)}`);
+  };
+});
+function list(id, rows) {
+  const dl = $(id);
+  while (dl.children.length < rows.length * 2) dl.append(el('dt'), el('dd'));
+  rows.forEach(([k, v], i) => { put(dl.children[i * 2], k); put(dl.children[i * 2 + 1], v); });
+}
+function stationRows(tr) {
+  const box = $('stations'), all = snap.stations;
+  while (box.children.length < all.length) {
+    const s = el('div', null, 'station'); s.append(el('div'), el('div', null, 'meter'), el('div'));
+    s.children[0].append(el('b'), el('span')); s.children[1].append(el('i')); s.children[2].append(el('span'), el('span')); box.append(s);
+  }
+  if (!all.length) return;
+  all.forEach((s, i) => {
+    const row = box.children[i], seen = tr && tr.seen.includes(s.ch), hits = tr ? tr.hits[s.ch] || 0 : 0;
+    row.className = 'station' + (seen ? '' : ' off');
+    put(row.querySelector('b'), 'Channel ' + s.ch); put(row.children[0].lastChild, seen ? '✓ In view' : '× Not in view');
+    row.querySelector('i').style.transform = `scaleX(${Math.min(1, hits / 1000).toFixed(3)})`;
+    put(row.children[2].firstChild, num(hits, 0) + ' light hits/s');
+    put(row.children[2].lastChild, tr && s.pos ? num(Math.hypot(...tr.pos.map((v, k) => v - s.pos[k])), 2) + ' m away' : '–'); row.title = 'ID ' + (s.id || 'unknown');
+  });
+}
+function status(kind, icon, text) { $('status').className = 'chip ' + kind; put($('status').firstElementChild, icon); put($('status').lastElementChild, text); }
+function health() {   // the most serious problem of any tracker
+  const all = Object.entries(snap.trackers), many = all.length > 1, say = [];
+  for (const [name, t] of all) {
+    const who = many ? name + ': ' : '', add = (rank, text) => say.push([rank, who + (who ? text : text[0].toUpperCase() + text.slice(1))]);
+    if (t.waiting) add(2, 'finding its position'); else if (t.age > .5) add(4, `no position for ${num(t.age, 0)} s`);
+    else if (!t.seen.length) add(3, 'no base station in view'); else if (t.seen.length < snap.stations.length) add(1, `sees ${t.seen.length} of ${snap.stations.length} base stations`);
+    if (t.battery != null && t.battery <= 15 && !t.charging) add(1.5, `battery ${t.battery}%, charge it`);
+  }
+  if (snap.dongles > all.length) say.push([2.5, `${all.length} of ${snap.dongles} trackers connected`]);
+  if (!say.length) return ['good', '✓', many ? `Tracking ${all.length} trackers` : 'Tracking'];
+  const [rank, text] = say.sort((a, b) => b[0] - a[0])[0]; return rank >= 3 ? ['bad', '×', text] : ['warn', '!', text];
+}
+let posKey = '';
+function positions() {   // one column for each tracker; its heading selects it for the detail panels
+  const all = Object.entries(snap.trackers), key = all.map(a => a[0]).join(), box = $('pos');
+  if (key !== posKey) {
+    posKey = key; box.className = all.length > 1 ? 'multi' : ''; box.style.setProperty('--n', all.length);
+    box.replaceChildren(el('i'), ...all.map(([n]) => { const b = el('button', n); b.dataset.t = n; b.onclick = () => { chosen = n; }; b.style.setProperty('--c', `var(--t${order(n)})`); return b; }),
+      ...['X', 'Y', 'Z'].flatMap(n => { const l = el('span', n); l.style.color = `var(--${n.toLowerCase()})`; return [l, ...all.map(() => el('b', '–'))]; }));
+  }
+  const cells = box.querySelectorAll('b'), n = all.length;
+  all.forEach(([name, t], k) => { box.children[k + 1].setAttribute('aria-pressed', name === chosen); for (let i = 0; i < 3; i++) { const c = cells[i * n + k]; put(c, num(t.pos && (t.pos[i] - zero[i]) * 1000)); c.classList.toggle('old', !fresh(t)); } });
+  put($('posTitle'), (snap.zero ? 'Position from base (A)' : 'Position') + ', mm');
+  const a = all[0] && all[0][1], b = all[1] && all[1][1], both = n > 1; $('gap').hidden = !both;
+  if (both) {
+    const ok = fresh(a) && fresh(b), d = ok ? b.pos.map((v, i) => (v - a.pos[i]) * 1000) : null;
+    put($('gap').children[1], d ? num(Math.hypot(...d)) + ' mm' : '–'); put($('gap').children[2], d ? `X ${num(d[0], 0)}, Y ${num(d[1], 0)}, Z ${num(d[2], 0)}` : 'Needs both trackers');
+  }
+}
+function panel() {
+  const raw = snap && chosen && snap.trackers[chosen], tr = raw && !raw.waiting ? raw : null, off = !snap || performance.now() - lastMsg > 2000;
+  $('mark').disabled = off || !tr || tr.age > .5 || !!snap.ended;
+  if (off) status('bad', '×', lastMsg ? 'Tracker program is not running' : 'Connecting');
+  else if (snap.ended) status('warn', '!', snap.ended[0].toUpperCase() + snap.ended.slice(1));
+  else if (!raw) status('warn', '!', 'Waiting for a tracker. Is it switched on?');
+  else status(...health());
+  if (!snap) return;
+  const many = Object.keys(snap.trackers).length > 1;
+  document.querySelectorAll('.who').forEach(h => { h.dataset.who = many ? chosen : ''; h.style.setProperty('--c', colorOf(chosen || '')); });
+  const R = snap.rec, clock = v => new Date(Math.max(0, v) * 1000).toISOString().slice(11, 19), home = p => p.replace(/^\/home\/[^/]+/, '~');
+  $('rec').disabled = off || !!snap.ended || !raw; $('rec').className = R.on ? 'on' : ''; $('rec').title = R.on ? 'Stop and save the recording' : 'Save the data of all trackers to a new folder';
+  put($('rec').lastElementChild, R.on ? 'Stop ' + clock(R.seconds) : 'Record');
+  positions(); trailButtons(); dials.forEach((f, i) => f(tr && tr.rpy[i]));
+  const last = marks.filter(m => m.tracker === chosen).pop();
+  list('motion', [['Speed', num(tr && tr.speed != null ? tr.speed * 1000 : null) + ' mm/s'], ['Turning', num(tr && tr.ang) + ' °/s'],
+    ['Distance travelled', num(tr && tr.path, 3) + ' m'],
+    [last ? 'From point ' + last.n : 'From last point', tr && last ? num(Math.hypot(...tr.pos.map((v, i) => v - last.pos[i])) * 1000) + ' mm' : '–']]);
+  list('quality', [['Steadiness', !tr ? '–' : tr.spread == null ? 'Moving' : num(tr.spread, 2) + ' mm'], ['Update rate', num(tr && tr.rate, 0) + ' Hz'],
+    ['Pauses over 0.1 s', tr ? String(tr.dropouts) : '–'], ['Battery', !raw || raw.battery == null ? '–' : raw.battery + '%' + (raw.charging ? ', charging' : '')]]);
+  const last2 = R.last, shown = R.on ? R : last2;
+  list('saving', [['Status', R.on ? 'Recording' : last2 ? 'Saved' : 'Not recording'], ['Length', shown ? clock(shown.seconds) : '–'], ['Rows, L and R together', shown ? shown.rows.toLocaleString('en') : '–'],
+    ['Size', shown ? num(shown.bytes / 1e6) + ' MB' : '–'], ['Free disk', num(snap.free / 1e9, 0) + ' GB']]);
+  put($('folder'), recError || (shown ? home(shown.folder) + '/trackers.csv' : 'Press Record to start saving. The live view works without it.'));
+  stationRows(tr); triangle();
+}
+function drawMarks() {
+  const row = (tag, cells) => { const r = el('tr'); cells.forEach(c => r.append(el(tag, c))); return r; };
+  $('marks').replaceChildren(...(marks.length ? [row('th', ['Point', 'X', 'Y', 'Z', 'Moved mm']),
+    ...marks.slice(-6).map(m => row('td', [String(m.n), ...m.pos.map((v, i) => num((v - zero[i]) * 1000, 0)), num(m.dist)]))] : []));
+  put($('markNote'), marks.length ? '' : 'Hold the tracker still and press M. Do it again elsewhere to measure the distance.');
+  $('markNote').hidden = !!marks.length;
+}
+let triCount = 0, sound = null;
+function beep() { try { const o = sound.createOscillator(), v = sound.createGain(); o.frequency.value = 880; v.gain.setValueAtTime(.15, sound.currentTime); v.gain.exponentialRampToValueAtTime(.001, sound.currentTime + .25); o.connect(v).connect(sound.destination); o.start(); o.stop(sound.currentTime + .25); } catch {} }
+function triangle() {
+  const t = snap.triangle, on = !!t && t.active, rep = t && t.report;
+  $('tri').className = 'panel' + (on ? ' on' : ''); $('triForm').hidden = on; $('triIntro').hidden = !!rep; put($('triGo'), rep ? 'Set zero and run again' : 'Set zero and start'); $('triRun').hidden = !on; $('triButtons').hidden = !t;
+  $('triEnd').hidden = !on; $('triEnd').disabled = !t || !t.laps; put($('triStop'), on ? 'Cancel' : 'Clear result');
+  if (t && t.count > triCount && triCount >= 0) beep(); triCount = t ? t.count : 0;
+  if (on) {
+    put($('triSay'), t.blocked ? 'A base station is blocked. Clear its view.' : !t.count ? 'Hold still at the base, corner A' : t.resting ? `Corner ${'CAB'['ABC'.indexOf(t.next)]} recorded. Move to ${t.next}.` : t.hold > .15 ? 'Hold still' : `Move to corner ${t.next} and rest it there`);
+    $('triHold').style.transform = `scaleX(${t.resting ? 1 : t.hold})`;
+    put($('triSub'), t.note || (t.laps < 3 ? `Laps done: ${t.laps} of 3. Follow the edges and keep the tracker facing the same way.` : `Laps done: ${t.laps}. That is enough, press Finish.`));
+  }
+  const row = (tag, cells) => { const r = el('tr'); cells.forEach(c => r.append(el(tag, c))); return r; }, sign = v => (v > 0 ? '+' : '') + num(v, 2);
+  $('triSides').replaceChildren(...(rep ? [row('th', ['Side', 'True', 'Measured', 'Error']), ...rep.sides.map(s => row('td', [s.side[0] + ' to ' + s.side[1], num(s.true_mm, 2), num(s.measured_mm, 2), sign(s.error_mm)]))] : []));
+  $('triStats').hidden = !rep; $('key').hidden = !rep || zoom !== 'tri'; $('big').hidden = !rep || on; if (rep) put($('big').firstChild, num(rep.corner_rms_mm) + ' mm');
+  if (rep) list('triStats', [['Corner angle (true 90°)', num(rep.angle_deg, 2) + '°'], ['Largest corner error', num(rep.corner_max_mm, 2) + ' mm'], ['Gap when back at a corner', num(rep.return_mm, 2) + ' mm'], ['Path error, typical', num(rep.path && rep.path.rms_mm, 2) + ' mm']]);
+  if (rep && rep.wrong_shape) put($('triNote'), 'The traced shape does not match these side lengths. Check Side 1 and Side 2.');
+  else if (t && t.saved && rep && rep.return_mm > 1) put($('triNote'), 'The tracker did not return to the same spot, so part of this error is placement, not calibration.');
+  else if (t && t.saved) put($('triNote'), 'Saved as ' + t.saved);
+  else if (!triError) put($('triNote'), '');
+}
+let recError = '';
+$('rec').onclick = async () => {
+  recError = 'Could not reach the tracker program';
+  try { const r = await fetch('/record', { method: 'POST', headers: { 'X-Live-Tracker': '1' }, body: JSON.stringify({ action: snap.rec.on ? 'stop' : 'start' }) }); recError = (await r.json()).error || ''; } catch {}
+};
+let triError = false;
+async function tri(body) {
+  let error = 'Could not reach the tracker program';
+  try { const r = await fetch('/triangle', { method: 'POST', headers: { 'X-Live-Tracker': '1' }, body: JSON.stringify(body) }); error = (await r.json()).error || ''; } catch {}
+  triError = !!error; put($('triNote'), error);
+}
+$('triForm').onsubmit = e => { e.preventDefault(); try { sound ||= new AudioContext(); sound.resume(); } catch {} trailFrom = snap ? snap.t : 0; tri({ action: 'start', tracker: chosen, leg1: +$('leg1').value, leg2: +$('leg2').value }); };
+$('triEnd').onclick = () => tri({ action: 'finish' }); $('triStop').onclick = () => tri({ action: 'cancel' });
+async function mark() {
+  if ($('mark').disabled) return;
+  let error = 'Could not save the point';
+  try {
+    const r = await fetch('/mark', { method: 'POST', headers: { 'X-Live-Tracker': '1' }, body: JSON.stringify({ tracker: chosen }) }), m = await r.json();
+    if (!m.error) { marks.push(m); markedAt = performance.now(); return drawMarks(); }
+    error = m.error;
+  } catch {}
+  put($('markNote'), error); $('markNote').hidden = false;
+}
+$('mark').onclick = mark;
+const hidden = new Set(JSON.parse(localStorage.getItem('noTrail') || '[]')); let trailKey = '';
+function trailButtons() {   // one switch for each tracker
+  const names = Object.keys(snap.trackers).sort(), key = names.join() + '|' + [...hidden]; if (key === trailKey) return; trailKey = key;
+  $('trails').querySelectorAll('[data-t]').forEach(b => b.remove());
+  for (const n of names) { const b = el('button', n); b.dataset.t = n; b.style.setProperty('--c', `var(--t${order(n)})`); b.setAttribute('aria-pressed', !hidden.has(n)); b.title = (hidden.has(n) ? 'Show' : 'Hide') + ' the trail of ' + n;
+    b.onclick = () => { hidden.has(n) ? hidden.delete(n) : hidden.add(n); localStorage.setItem('noTrail', JSON.stringify([...hidden])); }; $('clear').before(b); }
+}
+$('clear').onclick = () => { trailFrom = snap ? snap.t : 0; };
+addEventListener('keydown', e => { if (e.key.toLowerCase() === 'm' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(SELECT|INPUT)$/.test(e.target.tagName)) mark(); });
+
+function prep(cv) {
+  const r = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h];
+}
+
+// ---- 3D scene (Z is up, metres) ----
+const cv = $('view'), cam = { yaw: -.9, pitch: .5, dist: 3.4, at: [0, 0, .15] };
+let zoom = 'room', close = false, lastStage = -1, planned = null, floorKey = '', goal = { yaw: -.9, pitch: .5, dist: 3.4, at: [0, 0, .15] }, fitted = false;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const plus = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+function turn(q, v) { const u = q.slice(1), t = cross(u, v).map(x => 2 * x); return plus(plus(v, t, q[0]), cross(u, t)); }
+function basis() {
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  return { r: [-sy, cy, 0], u: [-cy * sp, -sy * sp, cp], f: [-cy * cp, -sy * cp, -sp] };
+}
+// Three-lobed puck like the Tracker 3.0. Its top points along -Z of the reported pose.
+const puck = (() => {
+  const N = 24, ring = (k, z) => Array.from({ length: N }, (_, i) => { const a = i / N * 2 * Math.PI, r = (.036 + .0065 * Math.cos(3 * (a - Math.PI / 2))) * k; return [r * Math.cos(a), r * Math.sin(a), -z]; });
+  const rings = [ring(.86, 0), ring(1, .006), ring(1, .024), ring(.9, .035), ring(.46, .037)], faces = [];
+  for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < N; i++) { const n = (i + 1) % N; faces.push({ p: [rings[j][i], rings[j][n], rings[j + 1][n], rings[j + 1][i]] }); }
+  faces.push({ p: rings[0] }, { p: rings[4], accent: true }); return faces;
+})();
+// Base station body. It looks along its own -Z.
+const box = (() => {
+  const x = .036, y = .04, b = .03, f = -.02, c = -.036, N = 6, front = [], faces = [];
+  for (let i = 0; i <= N; i++) { const k = i / N * 2 - 1; front.push([x * k, c + (f - c) * k * k]); }
+  for (let i = 0; i < N; i++) { const [x0, z0] = front[i], [x1, z1] = front[i + 1]; faces.push({ p: [[x0, -y, z0], [x1, -y, z1], [x1, y, z1], [x0, y, z0]], accent: true }); }
+  for (const s of [-1, 1]) { faces.push({ p: [...front.map(([a, z]) => [a, s * y, z]), [x, s * y, b], [-x, s * y, b]] }); faces.push({ p: [[s * x, -y, f], [s * x, y, f], [s * x, y, b], [s * x, -y, b]] }); }
+  faces.push({ p: [[-x, -y, b], [x, -y, b], [x, y, b], [-x, y, b]] }); return faces;
+})();
+const uiBox = { x: 0, y: 0, w: 1, h: 1 };
+function measure() {   // the part of the canvas not covered by panels
+  if (innerWidth <= 900) { const top = document.querySelector('header').offsetHeight + 14; return Object.assign(uiBox, { x: 0, y: top, w: cv.clientWidth, h: cv.clientHeight - top }); }
+  const l = $('left').getBoundingClientRect().right, r = $('right').getBoundingClientRect().left, t = document.querySelector('header').getBoundingClientRect().bottom, b = $('dock').getBoundingClientRect().top;
+  Object.assign(uiBox, { x: l, y: t, w: Math.max(80, r - l), h: Math.max(80, b - t) });
+}
+addEventListener('resize', measure); measure();
+
+const zoomScale = () => Math.min(uiBox.w, uiBox.h * 1.25) * 1.12;
+const lengthText = m => m >= 1 ? num(m, 0) + ' m' : num(m * 1000, 0) + ' mm';
+let floorZ = 0, hadZero = false;
+function aim(st, cur, plan) {   // where the camera should look for the chosen view
+  if (close) {
+    const crowd = live().map(e => e[1]), apart = crowd.length > 1 ? Math.max(...crowd.map(t => Math.hypot(...plus(t.pos, crowd[0].pos, -1)))) : 0;
+    const pts = plan ? Object.values(plan.report ? plan.report.ideal : plan.corners) : [], at = pts.length ? [0, 1, 2].map(i => pts.reduce((a, p) => a + p[i], 0) / pts.length) : crowd.length ? [0, 1, 2].map(i => crowd.reduce((a, t) => a + t.pos[i], 0) / crowd.length) : zero;
+    goal.at = [...at]; goal.dist = (plan ? Math.max(...plan.legs) / 1000 * (plan.report ? 1.3 : 2) : Math.max(.42, apart * 1.5)) * zoomScale() / (uiBox.h * .56);
+  } else {
+    if (!st.length) return false;
+    const at = [0, 1, 2].map(i => st.reduce((a, s) => a + s.pos[i], 0) / st.length); at[2] = floorZ + (at[2] - floorZ) * .45;
+    goal.at = at; goal.dist = Math.max(1.5, 1.35 * Math.max(...st.map(s => Math.hypot(s.pos[0] - at[0], s.pos[1] - at[1]))) + 1.1) * (goal.pitch > 1.5 ? 1.4 : 1);
+  }
+  return true;
+}
+function scene(now, dt) {
+  const st = snap ? snap.stations.filter(s => s.pos) : [], sel = snap && chosen && snap.trackers[chosen], cur = sel && sel.pos ? sel : null, check = snap && snap.triangle, everyone = live();
+  // The floor is level with the base point. Without one, it follows the lowest place the tracker has rested.
+  if (snap && !snap.zero && hadZero) floorZ = 0;
+  hadZero = !!(snap && snap.zero);
+  if (hadZero) floorZ = zero[2]; else if (cur && cur.speed < .02 && cur.seen.length > 1 && cur.pos[2] < floorZ - .005) floorZ = cur.pos[2];
+  const state = check ? check.active ? 'run' : 'done' : null;
+  if (state !== planned) { if (state === 'run') zoomTo('tri'); else if (!state && zoom === 'tri') zoomTo('room'); planned = state; $('zTri').hidden = !state; }
+  const plan = zoom === 'tri' ? check : null;
+  const stage = plan ? plan.count + (plan.report ? 100 : 0) : -1; if (stage !== lastStage) { lastStage = stage; if (close) fitted = false; }
+  if (!fitted || (close && !plan && !drag)) fitted = aim(st, cur, plan);
+
+  const ease = calm.matches ? 1 : 1 - Math.exp(-dt / 110);
+  for (const k of ['yaw', 'pitch', 'dist']) cam[k] += (goal[k] - cam[k]) * ease;
+  cam.at = cam.at.map((v, i) => v + (goal.at[i] - v) * ease);
+  const [front, w, h] = prep(cv), b = basis(), near = .03, cx = uiBox.x + uiBox.w / 2, cy = uiBox.y + uiBox.h / 2, scale = zoomScale();
+  let g = front; g.lineJoin = g.lineCap = 'round';
+  const view = p => { const d = plus(p, cam.at, -1); return [dot(d, b.r), dot(d, b.u), dot(d, b.f) + cam.dist]; };
+  const flat = c => [cx + c[0] / c[2] * scale, cy - c[1] / c[2] * scale];
+  const pt = p => { const c = view(p); return c[2] > near ? flat(c) : null; };
+  const inside = s => s && s[0] > uiBox.x && s[0] < uiBox.x + uiBox.w && s[1] > uiBox.y && s[1] < uiBox.y + uiBox.h;
+  const seg = (p, q) => {   // adds a clipped line to the current path
+    let a = view(p), c = view(q); if (a[2] <= near && c[2] <= near) return;
+    const cut = (i, o) => { const k = (near - o[2]) / (i[2] - o[2]); return [o[0] + (i[0] - o[0]) * k, o[1] + (i[1] - o[1]) * k, near]; };
+    if (a[2] < near) a = cut(c, a); if (c[2] < near) c = cut(a, c); g.moveTo(...flat(a)); g.lineTo(...flat(c));
+  };
+  const line = (p, q, stroke, width = 1, dash = [], shift = 0) => { g.strokeStyle = stroke; g.lineWidth = width; g.setLineDash(dash); g.lineDashOffset = shift; g.beginPath(); seg(p, q); g.stroke(); g.setLineDash([]); };
+  const shape = (pts, fill) => { const s = pts.map(pt); if (!s.every(Boolean)) return; g.beginPath(); s.forEach((v, i) => i ? g.lineTo(...v) : g.moveTo(...v)); g.closePath(); g.fillStyle = fill; g.fill(); };
+  const font = (px, bold) => { g.font = (bold ? '500 ' : '') + px + 'px Ubuntu, system-ui, sans-serif'; g.textBaseline = 'middle'; };
+  const tag = (s, text, dx, dy, strong, dot) => {   // text on a plate, kept inside the free area
+    font(strong ? 14 : 13, strong); g.textAlign = 'left';
+    const tw = g.measureText(text).width + (dot ? 14 : 0), y = Math.max(uiBox.y + 16, Math.min(uiBox.y + uiBox.h - 48, s[1] + dy));
+    const x = Math.max(uiBox.x + 16, Math.min(uiBox.x + uiBox.w - tw - 16, dx == null ? s[0] - tw / 2 : s[0] + dx));
+    g.fillStyle = fade(color.bg, .84); g.beginPath(); g.roundRect(x - 9, y - 13, tw + 18, 26, 13); g.fill();
+    if (dot) { g.fillStyle = dot; g.beginPath(); g.arc(x + 4, y, 4, 0, 7); g.fill(); }
+    g.fillStyle = strong ? color.ink : color.muted; g.fillText(text, x + (dot ? 14 : 0), y + .5);
+  };
+  const badge = (p, text, r = 11) => { const s = pt(p); if (!s) return; g.fillStyle = color.ink; g.beginPath(); g.arc(...s, r, 0, 7); g.fill(); g.fillStyle = color.bg; font(13, true); g.textAlign = 'center'; g.fillText(text, s[0], s[1] + .5); };
+  const solid = (faces, pos, quat, size, body, accent) => {
+    const light = unit(plus(plus([0, 0, 1], b.r, -.5), b.f, -.7)), dark = rgb(color.bg);
+    faces.map(f => {
+      const p = f.p.map(v => plus(pos, turn(quat, v), size)), c = p.map(view), mid = p.reduce((a, v) => plus(a, v, 1 / p.length), [0, 0, 0]);
+      let n = unit(cross(plus(p[1], p[0], -1), plus(p[2], p[1], -1))); if (dot(n, b.f) > 0) n = n.map(v => -v);
+      return { c, z: dot(plus(mid, cam.at, -1), b.f), lit: Math.max(0, dot(n, light)), accent: f.accent };
+    }).filter(f => f.c.every(v => v[2] > near)).sort((a, c) => c.z - a.z).forEach(f => {
+      g.beginPath(); f.c.forEach((v, i) => i ? g.lineTo(...flat(v)) : g.moveTo(...flat(v))); g.closePath();
+      g.fillStyle = g.strokeStyle = `rgb(${mix(dark, rgb(f.accent ? accent : body), .3 + .7 * f.lit)})`; g.lineWidth = .7; g.fill(); g.stroke();
+    });
+  };
+
+  // Floor: grid lines run through the zero point and carry numbers, so distances can be read off
+  const reach = close ? goal.dist * uiBox.h / scale * .95 : Math.min(8, Math.max(1.75, ...st.map(s => Math.hypot(s.pos[0] - goal.at[0], s.pos[1] - goal.at[1]) + .6)));
+  const cell = [.01, .02, .05, .1, .2, .5, 1, 2].find(c => reach / c <= 11) || 5, big = cell === .05 || cell === .5 ? 2 : 5, n = Math.ceil(reach / cell);
+  const ci = Math.round((goal.at[0] - zero[0]) / cell), cj = Math.round((goal.at[1] - zero[1]) / cell), at = (i, j, z = 0) => [zero[0] + i * cell, zero[1] + j * cell, floorZ + z];
+  const key = [cam.yaw, cam.pitch, cam.dist, ...cam.at, cx, cy, scale, floorZ].map(v => v.toFixed(4)).join() + [w, h, cell, n, ci, cj, ...zero, color.bg, devicePixelRatio];
+  if (key !== floorKey) {   // the floor has its own canvas and is only redrawn when the camera moves
+    floorKey = key; [g] = prep($('floor')); g.lineCap = 'round';
+    const bins = Array.from({ length: 12 }, () => []);
+    for (let i = -n; i <= n; i++) for (let j = -n; j < n; j++) {
+      const d = Math.hypot(i, j + .5) / n; if (d >= 1) continue; const lvl = Math.floor((1 - d) * 5.99);
+      bins[lvl + ((ci + i) % big ? 0 : 6)].push([at(ci + i, cj + j), at(ci + i, cj + j + 1)]);
+      bins[lvl + ((cj + i) % big ? 0 : 6)].push([at(ci + j, cj + i), at(ci + j + 1, cj + i)]);
+    }
+    g.lineWidth = 1; bins.forEach((q, k) => { if (!q.length) return; g.strokeStyle = fade(color.grid, (k % 6 + 1) / 6 * (k < 6 ? .22 : .6)); g.beginPath(); q.forEach(v => seg(...v)); g.stroke(); });
+    const o = [zero[0], zero[1], floorZ], len = Math.max(cell * big, reach * .62);
+    for (const [name, dir, c] of [['X', [1, 0, 0], color.x], ['Y', [0, 1, 0], color.y], ['Z', [0, 0, 1], color.z]]) {
+      const l = name === 'Z' ? len * .5 : len, e = plus(o, dir, l), s = pt(o), t = pt(e); if (!s || !t) continue;
+      line(o, e, c, 2.5); const px = Math.hypot(t[0] - s[0], t[1] - s[1]); if (px < 24) continue;
+      const ux = (t[0] - s[0]) / px, uy = (t[1] - s[1]) / px; g.fillStyle = c; g.beginPath(); g.moveTo(t[0] + ux * 11, t[1] + uy * 11); g.lineTo(t[0] - uy * 6, t[1] + ux * 6); g.lineTo(t[0] + uy * 6, t[1] - ux * 6); g.fill();
+      font(16, true); g.textAlign = 'center'; g.fillText(name, t[0] + ux * 25, t[1] + uy * 25);
+      if (name === 'Z') continue;
+      font(12); g.fillStyle = color.muted; let last = s;
+      for (let k = big; k * cell < l * .97; k += big) { const v = plus(o, dir, k * cell), m = pt(v); if (!m || Math.hypot(m[0] - last[0], m[1] - last[1]) < 46) continue; last = m; const side = uy * 1 > ux * -1 ? 1 : -1; g.fillText(num(k * cell * 1000, 0), m[0] - uy * 15 * side, m[1] + ux * 15 * side); }
+    }
+    g = front; put($('scale'), `1 square = ${lengthText(cell)}`);
+  }
+
+  // Light from each station that currently reaches the tracker
+  const labels = [];
+  for (const s of st) {
+    line(s.pos, [s.pos[0], s.pos[1], floorZ], fade(color.station, .3), 1, [2, 5]);
+    for (const [name, tr] of everyone) {
+      if (!tr.seen.includes(s.ch)) continue; const c = everyone.length > 1 ? colorOf(name) : color.station;
+      if (!close) {
+        const dir = plus(tr.pos, s.pos, -1), side = unit(cross(dir, b.f)), a = pt(s.pos), p = pt(plus(tr.pos, side, .05)), q = pt(plus(tr.pos, side, -.05)), e = pt(tr.pos);
+        if (a && p && q && e) { const gr = g.createLinearGradient(...a, ...e); gr.addColorStop(0, fade(color.station, everyone.length > 1 ? .14 : .26)); gr.addColorStop(1, fade(color.station, .03)); g.fillStyle = gr; g.beginPath(); g.moveTo(...a); g.lineTo(...p); g.lineTo(...q); g.fill(); }
+      }
+      line(s.pos, tr.pos, fade(c, close ? .22 : .5), 1.5, [3, 11], calm.matches ? 0 : -now / 28);
+    }
+  }
+  if (!plan && everyone.length > 1 && everyone.slice(0, 2).every(e => fresh(e[1]))) {   // distance between the two trackers
+    const [p, q] = everyone.map(e => e[1].pos), a = pt(p), c = pt(q); line(p, q, color.ink, 1.5, [6, 5]);
+    if (a && c && Math.hypot(a[0] - c[0], a[1] - c[1]) > 130) labels.push([[(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], num(Math.hypot(...plus(p, q, -1)) * 1000, 0) + ' mm', 'mark']);
+  }
+
+  // Trails: 40% opacity. Each is drawn as one line, so that it does not get darker where it crosses itself
+  if (!plan || plan.active) for (const [name, all] of Object.entries(tracks)) {
+    if (hidden.has(name)) continue; const pts = []; let slot = -1;
+    for (const p of all) {
+      const k = Math.floor(p[0] * 20); if (p[0] < trailFrom || k === slot) continue; slot = k;
+      const q = pts[pts.length - 1]; if (!q || Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) + Math.abs(p[3] - q[3]) > .002) pts.push(p);   // a still tracker adds nothing
+    }
+    if (snap && snap.trackers[name] && fresh(snap.trackers[name])) pts.push([0, ...snap.trackers[name].pos]);
+    if (pts.length < 2) continue;
+    g.strokeStyle = fade(colorOf(name), .4); g.lineWidth = 3; g.beginPath(); let pen = false;
+    for (const p of pts) { const s = pt([p[1], p[2], p[3]]); if (s) pen ? g.lineTo(...s) : g.moveTo(...s); pen = !!s; }
+    g.stroke();
+  }
+
+  // Triangle check: the true shape, the measured one on top of it, and the error written on every side
+  if (plan) {
+    const rep = plan.report, c = colorOf(plan.tracker), sides = ['AB', 'BC', 'CA'];
+    if (rep) {
+      const T = rep.ideal, M = rep.measured || plan.corners, mid = pt([0, 1, 2].map(i => (T.A[i] + T.B[i] + T.C[i]) / 3));
+      shape([T.A, T.B, T.C], fade(color.ink, .1));
+      for (const k of sides) line(T[k[0]], T[k[1]], color.ink, 2, [7, 6]);
+      for (const k of sides) line(M[k[0]], M[k[1]], c, 4);
+      rep.sides.forEach(q => {
+        const a = pt(M[q.side[0]]), e = pt(M[q.side[1]]); if (!a || !e || !mid || Math.hypot(a[0] - e[0], a[1] - e[1]) < 120) return;
+        const m = [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2], l = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1, sg = (m[0] - mid[0]) * (e[1] - a[1]) - (m[1] - mid[1]) * (e[0] - a[0]) > 0 ? 1 : -1, nx = (e[1] - a[1]) / l * sg, ny = -(e[0] - a[0]) / l * sg, err = q.error_mm;
+        labels.push([[m[0] + nx * (30 + 76 * Math.abs(nx)), m[1] + ny * 36], `${num(q.measured_mm)} mm, ${Math.abs(err) < .05 ? 'exact' : num(Math.abs(err)) + (err < 0 ? ' too short' : ' too long')}`, 'side']);
+      });
+      for (const k of 'ABC') badge(M[k], k, 12);
+    } else {
+      const K = Object.keys(plan.corners); for (let i = 1; i < K.length; i++) line(plan.corners[K[i - 1]], plan.corners[K[i]], c, 4);
+      for (const k of K) badge(plan.corners[k], k, 12);
+    }
+    const from = 'CAB'['ABC'.indexOf(plan.next)], o = plan.active && plan.corners[from];
+    if (o && cur && !plan.resting) { const len = Math.hypot(...plus(cur.pos, o, -1)); if (len > .01) { line(o, cur.pos, color.ink, 1.5, [3, 5]); labels.push([pt(cur.pos), `${num(len * 1000)} mm from ${from}`, 'live']); } }
+  }
+
+  // Marked points, with the distance written on the line between them
+  const mine = marks.filter(m => m.tracker === chosen); let prev = null;
+  for (const m of mine) {
+    const s = pt(m.pos), o = prev && pt(prev.pos);
+    if (prev) { line(prev.pos, m.pos, color.ink, 1.5, [6, 5]); if (s && o && Math.hypot(s[0] - o[0], s[1] - o[1]) > 60) labels.push([[(s[0] + o[0]) / 2, (s[1] + o[1]) / 2], num(m.dist) + ' mm', 'mark']); }
+    prev = m;
+  }
+
+  const things = st.map(s => ({ z: view(s.pos)[2], draw() {
+    const seen = everyone.some(e => e[1].seen.includes(s.ch)), blind = everyone.filter(e => !e[1].seen.includes(s.ch)), p = pt(s.pos); if (close && !inside(p)) return;
+    solid(box, s.pos, s.quat, 2, color.body, seen ? color.station : color.raise);
+    if (p) labels.push([p, `Channel ${s.ch}` + (!blind.length ? '' : seen ? ', cannot see ' + blind.map(e => e[0]).join(' or ') : ', view blocked'), 'station']);
+  } }));
+  if (snap) for (const [name, tr] of Object.entries(snap.trackers)) if (tr.pos) things.push({ z: view(tr.pos)[2], draw() {
+    const c = colorOf(name), p = pt(tr.pos), z = view(tr.pos)[2]; if (!p) return;
+    const foot = [tr.pos[0], tr.pos[1], floorZ], under = pt(foot), up = tr.pos[2] - floorZ;
+    if (!plan && name === chosen) {   // guides from the tracker to both axes and down to the floor
+      const ax = [tr.pos[0], zero[1], floorZ], ay = [zero[0], tr.pos[1], floorZ];
+      line(foot, ax, fade(color.x, .8), 1.5, [4, 5]); line(foot, ay, fade(color.y, .8), 1.5, [4, 5]);
+      const px = pt(ax), py = pt(ay);
+      if (inside(px) && under && Math.hypot(px[0] - under[0], px[1] - under[1]) > 50) labels.push([px, 'X ' + num((tr.pos[0] - zero[0]) * 1000, 0) + ' mm', 'axis', color.x]);
+      if (inside(py) && under && Math.hypot(py[0] - under[0], py[1] - under[1]) > 50) labels.push([py, 'Y ' + num((tr.pos[1] - zero[1]) * 1000, 0) + ' mm', 'axis', color.y]);
+    }
+    if (Math.abs(up) > .004) line(tr.pos, foot, color.z, 2);
+    if (under) { g.fillStyle = fade(color.bg, .4); g.beginPath(); g.ellipse(under[0], under[1], .042 * scale / z, .042 * scale / z * Math.max(.12, Math.abs(Math.sin(cam.pitch))), 0, 0, 7); g.fill(); }
+    if (plan && name === plan.tracker) {   // see-through, because the real tracker would hide the corner it stands on
+      shape(puck[puck.length - 2].p.map(v => plus(tr.pos, turn(tr.quat, v), 1.1)), fade(c, .2));
+    } else {
+      const halo = g.createRadialGradient(...p, 4, ...p, 58); halo.addColorStop(0, fade(c, .32)); halo.addColorStop(1, fade(c, 0)); g.fillStyle = halo; g.beginPath(); g.arc(...p, 58, 0, 7); g.fill();
+      solid(puck, tr.pos, tr.quat, Math.max(1, 26 / (.04 * scale / z)), color.body, c);
+    }
+    const letter = name.length === 1; g.fillStyle = c; g.strokeStyle = color.ink; g.lineWidth = 2; g.beginPath(); g.arc(...p, letter ? 11 : 6, 0, 7); g.fill(); g.stroke();
+    if (letter) { g.fillStyle = '#160a03'; font(14, true); g.textAlign = 'center'; g.fillText(name, p[0], p[1] + .5); }
+    if (!plan || plan.active) labels.push([p, (everyone.length > 1 ? name : 'Tracker') + (!fresh(tr) ? ', lost' : Math.abs(up) > .004 ? `, ${num(Math.abs(up) * 1000, 0)} mm ${up > 0 ? 'above' : 'below'} floor` : ', on the floor'), 'tracker', c]);
+  } });
+  things.sort((a, c) => c.z - a.z).forEach(t => t.draw());
+  for (const m of mine) {
+    const s = pt(m.pos); if (!s) continue; const age = (now - markedAt) / 700;
+    if (m === mine[mine.length - 1] && age < 1 && !calm.matches) { g.strokeStyle = fade(color.ink, 1 - age); g.lineWidth = 2; g.beginPath(); g.arc(...s, 10 + age * 44, 0, 7); g.stroke(); }
+    badge(m.pos, m.n, 10);
+  }
+  const heads = labels.filter(l => l[2] === 'tracker' && l[0]).sort((a, c) => a[0][1] - c[0][1]);   // when two are close together, the lower one's label goes below
+  for (const l of labels) if (l[0]) {
+    const [s, text, kind, c] = l;
+    if (kind === 'tracker') tag(s, text, null, heads.length > 1 && l !== heads[0] && Math.abs(s[0] - heads[0][0][0]) < 260 && s[1] - heads[0][0][1] < 90 ? 52 : -52, true, c); else if (kind === 'live') tag(s, text, null, 46, true);
+    else if (kind === 'station') tag(s, text, null, -Math.max(36, .1 * scale / cam.dist + 16)); else if (kind === 'axis') tag(s, text, null, 20, false, c);
+    else tag(s, text, null, 0, true);
+  }
+}
+function zoomTo(v) { zoom = v; close = v !== 'room'; fitted = false; if (v === 'tri') { goal.pitch = 1.02; pick(''); } $('zoom').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === v)); }
+let drag = null;
+const pick = v => $('views').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+cv.oncontextmenu = e => e.preventDefault();
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY, e.button === 2 || e.shiftKey]; cv.setPointerCapture(e.pointerId); };
+cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+cv.onpointermove = e => {
+  if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag[0] = e.clientX; drag[1] = e.clientY;
+  if (drag[2]) { const b = basis(), k = cam.dist / (Math.min(uiBox.w, uiBox.h * 1.25) * 1.12); goal.at = plus(plus(goal.at, b.r, -dx * k), b.u, dy * k); }
+  else { goal.yaw -= dx * .008; goal.pitch = Math.max(-.2, Math.min(1.57, goal.pitch + dy * .008)); pick(''); }
+};
+cv.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(.15, Math.min(30, goal.dist * Math.exp(e.deltaY * .001))); }, { passive: false });
+cv.title = 'Drag to rotate, right-drag to move, scroll to zoom';
+$('zoom').onclick = e => { if (e.target.dataset.z) zoomTo(e.target.dataset.z); };
+$('views').onclick = e => { const v = e.target.dataset.v; if (!v) return; pick(v);
+  const yaw = v === 'top' ? -Math.PI / 2 : v === 'side' ? 0 : -.9; cam.yaw = Math.atan2(Math.sin(cam.yaw), Math.cos(cam.yaw)); goal.yaw = yaw; goal.pitch = v === 'top' ? 1.57 : v === 'side' ? .02 : .5; fitted = false; };
+
+// ---- charts: one measure each, last 20 s ----
+const charts = [['X', 1, 5, 'mm'], ['Y', 2, 5, 'mm'], ['Z', 3, 5, 'mm'], ['Speed', 4, 20, 'mm/s']].map(([name, col, min, u]) => {
+  const card = el('div', null, 'panel chart'), top = el('div'), label = el('span', name), val = el('b', '–'), c = el('canvas');
+  top.append(label, val); card.append(top, c); $('dock').append(card); c.setAttribute('aria-label', name + ' over the last 20 seconds');
+  c.onpointermove = e => { hoverX = Math.max(0, Math.min(1, (e.offsetX - 38) / (c.clientWidth - 43))); }; c.onpointerleave = () => { hoverX = null; };
+  return { name, col, min, u, label, val, c };
+});
+const val = (p, ch) => (p[ch.col] - (ch.col < 4 ? zero[ch.col - 1] : 0)) * 1000;
+function drawCharts() {
+  const now = snap ? snap.t : 0, names = Object.keys(tracks).sort((a, b) => (a === chosen) - (b === chosen));   // the selected one is drawn last, on top
+  const series = names.map(name => { const all = tracks[name]; let i = 0; while (i < all.length && now - all[i][0] > WINDOW) i++; return { name, line: colorOf(name), pts: all.slice(i) }; }).filter(s => s.pts.length);
+  for (const ch of charts) {
+    const [g, w, h] = prep(ch.c), B = h - 17, T = 6; g.font = '12px Ubuntu, system-ui, sans-serif';
+    g.fillStyle = color.muted; g.textAlign = 'left'; g.fillText('20 s ago', 38, h - 2); g.textAlign = 'right'; g.fillText('now', w, h - 2);
+    if (!series.length) { put(ch.val, '–'); continue; }
+    let lo = Infinity, hi = -Infinity; for (const s of series) for (const p of s.pts) { const v = val(p, ch); if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (ch.col === 4) lo = 0;
+    const pad = Math.max(ch.min - (hi - lo), (hi - lo) * .12) / 2; if (ch.col !== 4) lo -= pad; hi += ch.col === 4 ? pad * 2 : pad;
+    const L = 38, X = t => w - 5 - (now - t) / WINDOW * (w - 5 - L), Y = v => B - (v - lo) / (hi - lo) * (B - T);
+    g.strokeStyle = fade(color.grid, .35); g.lineWidth = 1; g.beginPath(); g.moveTo(L, B + .5); g.lineTo(w, B + .5); g.stroke();
+    let label = ch.name;
+    if (hoverX != null) { const x = X(now - WINDOW * (1 - hoverX)); g.strokeStyle = color.ink; g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke(); label += `, ${num(WINDOW * (1 - hoverX))} s ago`; }
+    for (const { name, line, pts } of series) {
+      const runs = [], step = Math.max(1, Math.floor(pts.length / (w * 1.5))); let old = -9;
+      for (let i = 0; i < pts.length; i += step) { const p = pts[i]; if (p[0] - old > .1 + step * .02) runs.push([]); runs[runs.length - 1].push([X(p[0]), Y(val(p, ch))]); old = p[0]; }
+      const wash = g.createLinearGradient(0, T, 0, B); wash.addColorStop(0, fade(line, .34)); wash.addColorStop(1, fade(line, 0));
+      for (const r of runs) {
+        g.beginPath(); r.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.strokeStyle = line; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+        if (series.length < 2) { g.lineTo(r[r.length - 1][0], B); g.lineTo(r[0][0], B); g.fillStyle = wash; g.fill(); }
+      }
+      let p = pts[pts.length - 1]; if (hoverX != null) { const t = now - WINDOW * (1 - hoverX); p = pts.reduce((a, c) => Math.abs(c[0] - t) < Math.abs(a[0] - t) ? c : a); }
+      g.fillStyle = line; g.strokeStyle = color.ink; g.lineWidth = 1.5; g.beginPath(); g.arc(X(p[0]), Y(val(p, ch)), 4, 0, 7); g.fill(); g.stroke();
+      if (name === chosen) put(ch.val, num(val(p, ch)) + ' ' + ch.u);
+    }
+    g.textAlign = 'right'; g.fillStyle = color.muted; g.fillText(num(hi, 0), L - 7, T + 8); g.fillText(num(lo, 0), L - 7, B); put(ch.label, label);
+  }
+}
+new ResizeObserver(measure).observe($('dock'));
+let lastDraw = 0, lastPanel = 0;
+(function frame(now) {
+  requestAnimationFrame(frame);   // first, so one bad frame cannot stop the page
+  if (now - lastDraw < 30) return;   // about 30 frames a second, which matches the data and is light on the Jetson
+  scene(now, now - lastDraw); drawCharts(); lastDraw = now;
+  if (now - lastPanel > 100) { lastPanel = now; panel(); }
+})(0);
+</script>
+</body>
+</html>
