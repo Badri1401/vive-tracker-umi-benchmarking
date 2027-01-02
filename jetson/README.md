@@ -51,6 +51,6 @@ Provisional: one round, two base stations, and a lens calibration that did not p
 
 ## Not in this repository
 
-Videos, tracker logs, and the lens and station calibration stay private, as `.gitignore` says. Without them the scripts run on new recordings, but these results cannot be recomputed from the repository alone.
+The code does not hold recordings. The tracker recordings, soft-synced poses, marker corners and calibration of tasks 0 to 3 are a separate download (99 MB): [benchmark data](https://github.com/Badri1401/vive-tracker-umi-benchmarking/releases/tag/benchmark-tasks-0-to-3). Its `START_HERE.md` gives the commands that reproduce these results. The original videos are not published.
 
 Earlier experiments, kept for the record: `a4_test.py`, `evaluate.py`, `fast_read.py`, `find_faces.py`, `head.py`, `head_report.py`, `provisional_calib.py`, `report_take.py`, `still_precheck.py`. Some of their parts are used by the scripts above.
