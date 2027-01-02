@@ -40,3 +40,9 @@ checks/picture_times*
 checks/real_cube_recording.*
 checks/stereo_calibration_fit.*
 checks/reviewers/**/*.npz
+
+# jetson: files read from recordings
+jetson/tools/cache/*.pkl
+jetson/tools/cache/*.npy
+*.npz
+*.mjpeg

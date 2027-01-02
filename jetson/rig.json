@@ -1,0 +1,17 @@
+{"design":"V11","frames_file":"design/frames_V11.json","vive_cad_file":"design/frames_vive.json",
+ "dictionary":"DICT_4X4_50",
+ "right":{"tracker_serial":null,"markers":{
+   "20":{"face":"cube_left","side_mm":37.96,"measured":"caliper"},
+   "21":{"face":"cube_back","side_mm":37.96,"measured":"caliper"},
+   "22":{"face":"cube_top","side_mm":37.96,"measured":"caliper"},
+   "26":{"face":"cube_right","side_mm":37.96,"measured":"caliper"},
+   "29":{"face":"cube_under","side_mm":37.96,"measured":"caliper"}}},
+ "left":{"tracker_serial":null,"markers":{
+   "23":{"face":"cube_right","side_mm":37.96,"measured":"caliper"},
+   "24":{"face":"cube_back","side_mm":37.96,"measured":"caliper"},
+   "25":{"face":"cube_top","side_mm":37.96,"measured":"caliper"},
+   "27":{"face":"cube_left","side_mm":37.96,"measured":"caliper"},
+   "30":{"face":"cube_under","side_mm":37.96,"measured":"caliper"}}},
+ "head":{"tracker_serial":null,"camera_serial":null},
+ "reference":{"tracker_serial":null},
+ "ignore_ids":[0,1]}

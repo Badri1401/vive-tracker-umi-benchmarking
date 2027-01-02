@@ -1,0 +1,55 @@
+# Jetson setup and first benchmark
+
+The benchmark on a Jetson Orin NX with libsurvive instead of SteamVR: a head-worn stereo camera reads the ArUco cube on each gripper, and three Vive trackers give the reference.
+
+- **Results:** [benchmark report, tasks 0 to 3](reports/benchmark_round1/Benchmark_report.pdf), [earlier final run](reports/Final_run_report.pdf), [plan](reports/Benchmark_plan.pdf)
+- **Changes from the original, including the ArUco stickers:** [CHANGES.md](CHANGES.md)
+
+## Important: the ArUco stickers are not where this project expects them
+
+Nine of the ten stickers on our cubes sit on another face, or are turned, compared with `MARKERS.md` and `rig.json`. They are firmly fixed.
+
+| Gripper | Back | Outer | Top | Inner | Under |
+|---|---|---|---|---|---|
+| Right, design | 21 | 26 | 22 | 20 | 29 |
+| **Right, ours** | **20** | **21** | 22 (turned) | **26** | 29 |
+| Left, design | 24 | 27 | 25 | 23 | 30 |
+| **Left, ours** | **27** | **25** | **23** | **24** | 30 (turned) |
+
+- **Scripts in `jetson/tools` are safe:** the benchmark uses the places measured on our cubes, in `jetson/tools/cache/setup_v2.json`.
+- **Do not use the original scripts on recordings of our grippers** (`process_take.py`, `read_cube.py`, `calib_offsets.py`, `compare.py`). They assume the design places and would give wrong gripper poses. `cube_layout.py` notices the difference and stops.
+- **Do not use `setup_v2.json` for other grippers.** With stickers in the design places, or a tracker mounted differently, it must be measured again.
+- Changing the face names in `rig.json` is not enough, because that file cannot say how far a sticker is turned. The turns are in [CHANGES.md](CHANGES.md).
+
+## Result, one round
+
+| Camera against Vive, typical / 9 of 10 under | Right | Left |
+|---|---|---|
+| Position | 5.2 / 8.5 mm | 6.2 / 10.2 mm |
+| Rotation | 1.6 / 4.0 deg | 4.6 / 6.1 deg |
+| Camera delay behind the tracker log | 88 to 90 ms | 88 to 91 ms |
+| Left after the 90 ms soft-sync | 2 ms | 2 ms |
+
+Provisional: one round, two base stations, and a lens calibration that did not pass the project's own limit. Vive is the reference, not the truth. The left gripper has a constant turn of about 4.6 degrees that is not corrected in this table. Used live, the camera's answer is about 320 ms late.
+
+## Use
+
+1. Build libsurvive in `~/libsurvive` and calibrate the base stations. Set up this project's `.venv` as in the main README. If ffmpeg is older than 5.1, copy `ffmpeg_wrapper.sh` to `.venv/bin/ffmpeg` and make it executable.
+2. Copy `jetson/rig.json` over `rig.json` and put your tracker and camera serial numbers in it (`right`, `left`, `reference`, `head`). Do not commit the filled-in file.
+3. Record. Wait for GO, and press Enter to stop. Soft-sync runs by itself:
+
+       python3 jetson/tools/record_take.py my_take
+
+   Synced poses are in `takes/my_take/synced/synced_poses.csv`. The 90 ms is for this camera; measure it again for another one.
+4. Analyse, from `jetson/tools` with the `.venv` active. The opening is the first part, with the grippers resting and the head looking around:
+
+       python raw_read.py my_take --step 3 --jobs 5
+       python bench.py my_take OPENING_SECONDS STOP_SECONDS out.npz
+
+`bench_stats.py` and `bench_report.py` are written for the five takes of this benchmark. The live dashboard goes in `~/libsurvive/tools/live_tracker`.
+
+## Not in this repository
+
+Videos, tracker logs, and the lens and station calibration stay private, as `.gitignore` says. Without them the scripts run on new recordings, but these results cannot be recomputed from the repository alone.
+
+Earlier experiments, kept for the record: `a4_test.py`, `evaluate.py`, `fast_read.py`, `find_faces.py`, `head.py`, `head_report.py`, `provisional_calib.py`, `report_take.py`, `still_precheck.py`. Some of their parts are used by the scripts above.
