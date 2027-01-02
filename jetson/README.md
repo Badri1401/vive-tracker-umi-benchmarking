@@ -29,9 +29,27 @@ Nine of the ten stickers on our cubes sit on another face, or are turned, compar
 | Position | 5.2 / 8.5 mm | 6.2 / 10.2 mm |
 | Rotation | 1.6 / 4.0 deg | 4.6 / 6.1 deg |
 | Camera delay behind the tracker log | 88 to 90 ms | 88 to 91 ms |
-| Left after the 90 ms soft-sync | 2 ms | 2 ms |
+| Timing error remaining after the 90 ms soft-sync | 2 ms | 2 ms |
 
 Provisional: one round, two base stations, and a lens calibration that did not pass the project's own limit. Vive is the reference, not the truth. The left gripper has a constant turn of about 4.6 degrees that is not corrected in this table. Used live, the camera's answer is about 320 ms late.
+
+### By task
+
+Each pair is typical / 9 of 10 under.
+
+| Task | What was done | Score | Right, mm | Left, mm | Right, deg | Left, deg | Delay R / L |
+|---|---|---|---|---|---|---|---|
+| 0 Basic motions | lines, turns, circles and figure 8s in the air | - | 5.7 / 9.8 | 6.2 / 11.1 | 1.6 / 3.7 | 4.6 / 6.1 | 88 / 88 ms |
+| 1 Test tubes | six tubes moved in one rack, handed over in the air | 4 of 6 | 5.6 / 8.3 | 5.6 / 10.4 | 1.8 / 5.7 | 4.7 / 5.8 | 90 / 91 ms |
+| 2 Lego blocks | one block in each gripper, joined and pulled apart | 5 of 5 | 4.0 / 6.6 | 5.9 / 9.9 | 1.0 / 2.1 | 4.3 / 5.5 | 90 / 88 ms |
+| 3 Fast blocks | ten blocks moved to another box and back, fast | 20 of 20 | 4.7 / 7.7 | 6.7 / 9.5 | 1.9 / 4.6 | 4.7 / 6.5 | 90 / 88 ms |
+
+- **Sync:** 90 ms works for both grippers in every task. The head tracker is 4 to 6 ms off, just past our 5 ms target in the test tube task.
+- **Speed:** fast movement does not make the position worse.
+- **Left gripper:** removing its constant turn brings its rotation from 4.6 to 1.4 deg (typical).
+- **Joined Lego blocks:** the distance between the grippers stayed steady to about 1 to 2 mm on both paths.
+- **Task 3:** the right gripper comes from a repeat (`bench_fast_1b`), because in the first recording the camera pointed too low and saw its cube in only 74% of pictures.
+- **Against the guide:** it has no pass or fail for a head camera with two stations. Its limit for four stations (4 / 7 mm, 1 / 2 deg) is not met.
 
 ## Use
 
