@@ -2,7 +2,8 @@
 
 The benchmark on a Jetson Orin NX with libsurvive instead of SteamVR: a head-worn stereo camera reads the ArUco cube on each gripper, and three Vive trackers give the reference.
 
-- **Results:** [benchmark report, tasks 0 to 3](reports/benchmark_round1/Benchmark_report.pdf), [earlier final run](reports/Final_run_report.pdf), [plan](reports/Benchmark_plan.pdf)
+- **Final result:** [benchmark report, tasks 0 to 3](reports/benchmark_round1/Benchmark_report.pdf), recorded 2 January 2027. [Plan](reports/Benchmark_plan.pdf)
+- Background only: [trial run of 1 January](reports/Final_run_report.pdf), made before the benchmark
 - **Changes from the original, including the ArUco stickers:** [CHANGES.md](CHANGES.md)
 
 ## Important: the ArUco stickers are not where this project expects them
@@ -21,7 +22,7 @@ Nine of the ten stickers on our cubes sit on another face, or are turned, compar
 - **Do not use `setup_v2.json` for other grippers.** With stickers in the design places, or a tracker mounted differently, it must be measured again.
 - Changing the face names in `rig.json` is not enough, because that file cannot say how far a sticker is turned. The turns are in [CHANGES.md](CHANGES.md).
 
-## Result, one round
+## Final result: tasks 0 to 3, one round
 
 | Camera against Vive, typical / 9 of 10 under | Right | Left |
 |---|---|---|

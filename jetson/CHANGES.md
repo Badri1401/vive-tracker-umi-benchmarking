@@ -2,6 +2,17 @@
 
 Compared with commit `4e29a15`. The new files are in `jetson/`, except `log_survive.py`, which sits beside `log_vive.py`.
 
+**The final result is the benchmark of tasks 0 to 3 on 2 January.** Everything before it was preparation.
+
+## What was done, day by day
+
+| Date | Work |
+|---|---|
+| 30 December | libsurvive and the live tracker dashboard on the Jetson |
+| 31 December | third tracker `cam` paired; base stations calibrated; marker size measured; recorders for trackers and head camera; real sticker places found and the gripper view added; first runs with the camera on a stand and on the head |
+| 1 January | lens calibration refitted from three recordings (provisional); `cam` measured again at the start of every recording; trial run with square and test tubes |
+| 2 January | camera delay measured per tracker and the 90 ms soft-sync built into the recorder; benchmark planned, recorded (tasks 0 to 3) and reported |
+
 ## Software
 
 **No file of the original code was changed.** Only `.gitignore` is edited.
